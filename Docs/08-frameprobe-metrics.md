@@ -1,7 +1,7 @@
 # FrameProbe 输出字段说明
 
 > 这份文档解释面板上每个数字**是什么、怎么算的、和别的数字什么关系**，以及**什么时候不能信它**。
-> 代码位置：`Assets/RoomKit/Runtime/Diagnostics/FrameProbe.cs`
+> 代码位置：`Assets/Scripts/Diagnostics/FrameProbe.cs`
 
 ---
 

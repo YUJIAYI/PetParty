@@ -60,7 +60,7 @@ Release(handle) → 引用计数 -1 → 0 时卸载 bundle
 
 ### 1.3 手写版在哪
 
-`Runtime/Res/ResLoader.cs` + `IAssetProvider`：
+`Scripts/Res/ResLoader.cs` + `IAssetProvider`：
 
 - `LoadAsync(key, onLoaded)` / `Release(key)` / `RefCount` / `Keep`；
 - 你现在用的是 `ResourcesAssetProvider`——它把「地址」直接当 Resources 路径。
@@ -149,17 +149,17 @@ W4 里写的 `IInputSource`（键鼠/手柄的读取抽象）+ `InputRouter`。
 
 1. **装包**：Package Manager → `Input System`（1.7.x）。
 2. **切换后端**：Project Settings → Player → **Active Input Handling = Both**（保留旧输入兜底，改完会重启编辑器）。
-3. **建资产**：右键 → Create → Input Actions，命名 `RoomKit.inputactions`。
+3. **建资产**：右键 → Create → Input Actions，命名 `PetParty.inputactions`。
    - Map `Player`：`Move`(Value/Vector2)、`Confirm`(Button)、`Cancel`(Button)、`Rotate`(Value/float)、`Pickup`(Button)；
    - Map `UI`：`Navigate`、`Submit`、`Cancel`、`Point`、`Click`。
 4. **写适配器**：
 
 ```csharp
 public sealed class InputSystemSource : IInputSource, IDisposable {
-    readonly RoomKitControls _c;
+    readonly PetPartyControls _c;
     public event Action<InputDeviceKind> DeviceChanged;
     public InputSystemSource() {
-        _c = new RoomKitControls();
+        _c = new PetPartyControls();
         _c.Player.Enable();
         InputSystem.onDeviceChange += (d, ch) => {
             if (ch == InputDeviceChange.Added || ch == InputDeviceChange.Removed)

@@ -1,0 +1,18 @@
+{
+    "name": "PetParty.Editor",
+    "rootNamespace": "PetParty.EditorTools",
+    "references": [
+        "PetParty.Scripts"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

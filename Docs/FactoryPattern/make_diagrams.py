@@ -171,11 +171,11 @@ class Sk:
         self.text(56, 46, title, size=27, bold=True, color=INK, anchor="lm")
         self.line([(56, 68), (self.w - 56, 68)], color=(226, 232, 240), width=1)
         self.text(56, 88, subtitle, size=14, color=MUT, anchor="lm")
-        self.text(self.w - 56, 46, f"RoomKit · 工厂模式图解 {idx}/4", size=12, color=(148, 163, 184), anchor="rm")
+        self.text(self.w - 56, 46, f"PetParty · 工厂模式图解 {idx}/4", size=12, color=(148, 163, 184), anchor="rm")
 
     def footer(self):
         self.line([(56, self.h - 34), (self.w - 56, self.h - 34)], color=(226, 232, 240), width=1)
-        self.text(56, self.h - 18, "代码位置：Assets/RoomKit", size=11, color=(148, 163, 184), anchor="lm")
+        self.text(56, self.h - 18, "代码位置：Assets", size=11, color=(148, 163, 184), anchor="lm")
 
     def save(self, name):
         out = OUT / name

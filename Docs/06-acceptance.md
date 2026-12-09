@@ -1,4 +1,4 @@
-# RoomKit 验收表（W1–W8）
+# PetParty 验收表（W1–W8）
 
 > 用途：**这是唯一验收基线**。每周做完，你更新「结果」列并附证据；我按表逐项判定，给「通过 / 打回」。
 >
@@ -29,7 +29,7 @@
 | # | 项 | 通过标准 | 结果 |
 |---|---|---|---|
 | G1 | 提交物齐全 | tag/branch + `wN-report.md` + 测试 + 证据（截图/录屏在 `Docs/media/`） | ☐ |
-| G2 | 代码分层 | 框架层（`Runtime/Core|Events|Res|Pool|Timing|UI`）不出现 `using UnityEngine.UI` 以外的业务引用；玩法层不直接调 `LoadAsync`（走 `ResLoader`） | ☐ |
+| G2 | 代码分层 | 框架层（`Scripts/Core|Events|Res|Pool|Timing|UI`）不出现 `using UnityEngine.UI` 以外的业务引用；玩法层不直接调 `LoadAsync`（走 `ResLoader`） | ☐ |
 | G3 | 测试 | 纯逻辑（算法/存档/打分/命令）有 EditMode 测试，且全绿 | ☐ |
 | G4 | 无新增噪音 | Console 无新增 Error/Exception；无新增编译警告 | ☐ |
 | G5 | 数据可复现 | report 里的数字附「场景名 + 数量 + 设备/编辑器」 | ☐ |
@@ -54,7 +54,7 @@
 
 ## 3. W2｜放置核心
 
-**交付物**：`Runtime/Placement/*`、`Tests/EditMode/{Obb,SpatialGrid,PlacementValidator}Tests`、`w2-report.md`
+**交付物**：`Scripts/Placement/*`、`Tests/EditMode/{Obb,SpatialGrid,PlacementValidator}Tests`、`w2-report.md`
 
 | # | 验收项 | 通过标准 | 证据 | 结果 |
 |---|---|---|---|---|
@@ -74,7 +74,7 @@
 
 ## 4. W3｜命令 / 存档 / 交互
 
-**交付物**：`Runtime/Commands|Save|Interaction/*`、测试、`w3-report.md`
+**交付物**：`Scripts/Commands|Save|Interaction/*`、测试、`w3-report.md`
 
 | # | 验收项 | 通过标准 | 证据 | 结果 |
 |---|---|---|---|---|
@@ -113,7 +113,7 @@
 
 ## 6. W5｜接入 A：Addressables + Input System
 
-**交付物**：`AddressablesAssetProvider.cs`、`InputSystemSource.cs`、`RoomKit.inputactions`、`w5-report.md`
+**交付物**：`AddressablesAssetProvider.cs`、`InputSystemSource.cs`、`PetParty.inputactions`、`w5-report.md`
 
 | # | 验收项 | 通过标准 | 证据 | 结果 |
 |---|---|---|---|---|

@@ -1,0 +1,24 @@
+{
+    "name": "PetParty.Tests.EditMode",
+    "rootNamespace": "PetParty.Tests",
+    "references": [
+        "PetParty.Scripts",
+        "PetParty.Editor",
+        "PetParty.Config.Generated",
+        "Reflex"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false,
+    "optionalUnityReferences": [
+        "TestAssemblies"
+    ]
+}

@@ -21,9 +21,9 @@
 
 | 检查项 | 怎么做 | 不通过会怎样 |
 |---|---|---|
-| 生成物在 | `Assets/RoomKit/Config/Generated/FurnitureRow.cs` 存在，且含 `SizeX/SizeZ/Placement/CanRotate/Kind` | 没有就先跑 `RoomKit/Config/Rebuild All` |
-| 表数据在 | `Assets/RoomKit/Config/furniture.csv` 有 5 行（1001–1005） | 缺表则 `ConfigFurnitureDefSource` 拿到空字典 |
-| 程序集方向 | `RoomKit.Config.Generated` → 引用 `RoomKit.Runtime`（**单向**） | 见第 3 节，方向错了编译不过 |
+| 生成物在 | `Assets/Config/Generated/FurnitureRow.cs` 存在，且含 `SizeX/SizeZ/Placement/CanRotate/Kind` | 没有就先跑 `PetParty/Config/Rebuild All` |
+| 表数据在 | `Assets/Config/furniture.csv` 有 5 行（1001–1005） | 缺表则 `ConfigFurnitureDefSource` 拿到空字典 |
+| 程序集方向 | `PetParty.Config.Generated` → 引用 `PetParty.Scripts`（**单向**） | 见第 3 节，方向错了编译不过 |
 | 测试能跑 | 先跑一次全量，确认当前是 **45/45** | 基线不干净，加 5 条后分不清是谁挂的 |
 | 编码 | 新文件全部 **UTF-8 无 BOM**（Unity 对 BOM 敏感） | 中文注释变乱码 |
 
@@ -121,29 +121,29 @@ W3 的命令层、W7 的增量同步都要回答「**这份数据变了没有、
 ### 3.1 依赖方向决定了代码放哪
 
 ```
-RoomKit.Config.Generated  ──引用──▶  RoomKit.Runtime
+PetParty.Config.Generated  ──引用──▶  PetParty.Scripts
         （生成的 FurnitureRow）         （IConfigRow / ConfigService）
 ```
 
-`RoomKit.Runtime` **不能**反过来引用 `RoomKit.Config.Generated`（会形成循环，Unity 直接报错）。
+`PetParty.Scripts` **不能**反过来引用 `PetParty.Config.Generated`（会形成循环，Unity 直接报错）。
 所以「把 `FurnitureRow` 转成 `FurnitureDef`」这个**适配器**只能放在一个能同时看到两边的新程序集里。
 
-> 原计划写的是 `Runtime/Placement/FurnitureDef.cs // 含 ConfigFurnitureDefSource`，按现有 asmdef 会编译失败。**修正为**：数据类留在 Runtime，适配器放 `RoomKit.Gameplay`。
+> 原计划写的是 `Scripts/Placement/FurnitureDef.cs // 含 ConfigFurnitureDefSource`，按现有 asmdef 会编译失败。**修正为**：数据类留在 `Scripts/Placement/`，适配器放 `PetParty.Gameplay`。
 > 这是「分层不是口号，是编译期约束」最好的例子，写进 `w2-report.md` 可以加分。
 
 ### 3.2 新建两个东西
 
-**① 目录**：`Assets/RoomKit/Gameplay/`
+**① 目录**：`Assets/Gameplay/`
 
-**② `Assets/RoomKit/Gameplay/RoomKit.Gameplay.asmdef`**（照抄，别改 GUID）：
+**② `Assets/Gameplay/PetParty.Gameplay.asmdef`**（照抄，别改 GUID）：
 
 ```json
 {
-    "name": "RoomKit.Gameplay",
-    "rootNamespace": "RoomKit.Placement",
+    "name": "PetParty.Gameplay",
+    "rootNamespace": "PetParty.Placement",
     "references": [
-        "RoomKit.Runtime",
-        "RoomKit.Config.Generated"
+        "PetParty.Scripts",
+        "PetParty.Config.Generated"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
@@ -157,26 +157,47 @@ RoomKit.Config.Generated  ──引用──▶  RoomKit.Runtime
 }
 ```
 
-**③ 测试程序集**：在 `Assets/RoomKit/Tests/EditMode/RoomKit.Tests.EditMode.asmdef` 的 `references` 里加一行 `"RoomKit.Gameplay"`（原有的别删）。
+**③ 测试程序集**：在 `Assets/Tests/EditMode/PetParty.Tests.EditMode.asmdef` 的 `references` 里加一行 `"PetParty.Gameplay"`（原有的别删）。
 
 ### 3.3 最终文件清单
 
 ```
-Assets/RoomKit/Runtime/Placement/        ← 纯数据，不依赖生成物
+Assets/Scripts/Placement/        ← 纯数据，不依赖生成物
     Pose2.cs
     FurnitureRecord.cs
     FurnitureDef.cs        （含 IFurnitureDefSource 接口）
     RoomModel.cs           （含 RoomChange / RoomChangeKind）
 
-Assets/RoomKit/Gameplay/                 ← 唯一同时看到 Runtime + Generated 的地方
+Assets/Gameplay/                 ← 唯一同时看到 Scripts + Generated 的地方
     ConfigFurnitureDefSource.cs
-    RoomKit.Gameplay.asmdef
+    PetParty.Gameplay.asmdef
 
-Assets/RoomKit/Tests/EditMode/
+Assets/Tests/EditMode/
     RoomModelTests.cs      ← 5 条测试
 ```
 
-命名空间统一用 `RoomKit.Placement`（程序集边界不影响命名空间，但**目录结构要能一眼看出依赖**）。
+命名空间统一用 `PetParty.Placement`（程序集边界不影响命名空间，但**目录结构要能一眼看出依赖**）。
+
+### 3.4 为什么目录叫 `Scripts`？
+
+**因为 `PetParty.Scripts.asmdef` 就在那个目录里**——asmdef 的作用域是「它所在目录 + 它的所有子目录」。新文件想进 `PetParty.Scripts` 这个程序集，就只能放在 `Scripts/` 下面。
+
+| 目录 | 程序集 | 说明 |
+|---|---|---|
+| `Scripts/` | `PetParty.Scripts` | 会打进 Player 的代码；现有 8 个子目录（Config/Core/Diagnostics/Events/Pool/Res/Timing/UI）都在这 |
+| `Config/Generated/` | `PetParty.Config.Generated` | 生成物，单向引用 `Scripts` |
+| `Editor/` | `PetParty.Editor` | 编辑器专用，靠 asmdef 的 `includePlatforms: ["Editor"]` 实现 |
+| `Gameplay/` | `PetParty.Gameplay` | 新加：唯一同时看到 Scripts + Generated 的适配层 |
+| `Tests/EditMode/` | `PetParty.Tests.EditMode` | 测试专用 |
+
+**两个容易搞混的点**：
+
+1. **`Scripts` 不是 Unity 的魔法目录**。真正有魔法的是 `Editor`、`Resources`、`StreamingAssets`、`Plugins`、`Gizmos` 这些；`Scripts` 只是最直白的命名——意思是「这份代码是 Player 的运行时逻辑」。叫 `Runtime`、`Code`、`Framework` 都能跑，**关键是 asmdef 放在哪个目录**。
+2. **放错地方的后果不是"不好看"，是编译不过**：`Assets/Placement/` 不在任何 asmdef 子树里 → 会掉进兜底的 `Assembly-CSharp`；而 asmdef 程序集**不能引用** `Assembly-CSharp`，于是 `PetParty.Tests.EditMode` 根本看不到你的类，5 条测试直接编译失败。
+
+> **口诀**：新文件放哪 = 它该属于哪个程序集 = 去那个 asmdef 所在的目录下面建。
+
+> **2026-12-09 结构重构**：`Assets/RoomKit/Runtime/` → `Assets/Scripts/`，`Assets/RoomKit/<X>/` → `Assets/<X>/`；程序集 `RoomKit.*` → `PetParty.*`；命名空间 `RoomKit.*` → `PetParty.*`。上表的路径已是重构后的。
 
 ---
 
@@ -258,7 +279,7 @@ public readonly struct FurnitureRecord
 
 ## 6. 文件 3：`FurnitureDef` + `IFurnitureDefSource` + `ConfigFurnitureDefSource`
 
-### 6.1 `FurnitureDef`（静态定义，放 Runtime）
+### 6.1 `FurnitureDef`（静态定义，放 Scripts）
 
 ```csharp
 public enum FurniturePlacement { Floor, Wall }
@@ -283,7 +304,7 @@ public sealed class FurnitureDef
 
 > **为什么 Def 用 `class` 而不是 struct？** 它是「共享的静态定义」，1000 件家具共享 5 个 Def 实例；用 class 让「引用共享」这件事显式化，也方便以后加方法（`GetFootprint()`）。
 
-### 6.2 `IFurnitureDefSource`（查表接口，放 Runtime）
+### 6.2 `IFurnitureDefSource`（查表接口，放 Scripts）
 
 ```csharp
 public interface IFurnitureDefSource
@@ -474,9 +495,9 @@ public class RoomModelTests
 
 | 现象 | 原因 | 处理 |
 |---|---|---|
-| `total="45"` | 新测试没编译进去（asmdef 没加 `RoomKit.Gameplay` / 文件不在 Tests 目录） | 看 Console 编译错误 |
+| `total="45"` | 新测试没编译进去（asmdef 没加 `PetParty.Gameplay` / 文件不在 Tests 目录） | 看 Console 编译错误 |
 | 编译错 `The type 'FurnitureRow' could not be found` | 适配器放错程序集了 | 检查它在 `Gameplay/` 且 asmdef 引用了 Generated |
-| 编译错 `circular dependency` | 把 Generated 加进了 Runtime 的引用 | 撤销，按第 3 节做 |
+| 编译错 `circular dependency` | 把 Generated 加进了 Scripts 的引用 | 撤销，按第 3 节做 |
 | 5 条里挂 1 条 | 大概率是事件次数/版本号语义 | 对照 7.2 的表逐行核 |
 
 ---
@@ -487,12 +508,12 @@ public class RoomModelTests
 
 | 文件 | 说明 |
 |---|---|
-| `Runtime/Placement/Pose2.cs` | 值类型位姿 |
-| `Runtime/Placement/FurnitureRecord.cs` | 实例记录 |
-| `Runtime/Placement/FurnitureDef.cs` | 定义 + `IFurnitureDefSource` |
-| `Runtime/Placement/RoomModel.cs` | 容器 + 版本 + 事件 |
+| `Scripts/Placement/Pose2.cs` | 值类型位姿 |
+| `Scripts/Placement/FurnitureRecord.cs` | 实例记录 |
+| `Scripts/Placement/FurnitureDef.cs` | 定义 + `IFurnitureDefSource` |
+| `Scripts/Placement/RoomModel.cs` | 容器 + 版本 + 事件 |
 | `Gameplay/ConfigFurnitureDefSource.cs` | 配置适配器 |
-| `Gameplay/RoomKit.Gameplay.asmdef` | 新程序集 |
+| `Gameplay/PetParty.Gameplay.asmdef` | 新程序集 |
 | `Tests/EditMode/RoomModelTests.cs` | 5 条测试 |
 
 ### 10.2 Commit（**注意：项目现在还没有 git 仓库**）
@@ -538,7 +559,7 @@ git commit -m "feat(w2.1): 三层数据建模 + RoomModel（版本/事件）+ 5 
 
 ## 三个关键决定（为什么，放弃了什么）
 1. Record 用 readonly struct —— 放弃「原地改位姿」的写法，换来字典内行为可预测
-2. 适配器单独放 RoomKit.Gameplay —— 因为 Generated→Runtime 单向引用，Runtime 不能反向依赖（放弃「一个文件搞定」）
+2. 适配器单独放 PetParty.Gameplay —— 因为 Generated→Scripts 单向引用，Scripts 不能反向依赖（放弃「一个文件搞定」）
 3. SetPose 位姿没变返回 false —— 放弃「一律 +1 版本」，换来撤销栈不被无意义步数污染
 
 ## 数据
@@ -563,7 +584,7 @@ git commit -m "feat(w2.1): 三层数据建模 + RoomModel（版本/事件）+ 5 
 |---|---|---|
 | **2.1 数据分层** | 三层职责清晰；加家具不改场景 | 四个文件的职责表 + `w2-d1-scene.png` |
 | G1 交付齐全 | 代码 + report + 测试 + 证据 | 10.1–10.4 |
-| G2 分层 | 框架层不出现业务引用；玩法层不直接调 `LoadAsync` | 适配器走 `ConfigService`，Runtime 不引用 Generated |
+| G2 分层 | 框架层不出现业务引用；玩法层不直接调 `LoadAsync` | 适配器走 `ConfigService`，Scripts 不引用 Generated |
 | G3 测试 | 纯逻辑有 EditMode 测试且全绿 | 5 条，50/50 |
 | G4 无噪音 | Console 无新增 Error | 注意测试里 `Log.E` 的坏行用例（可选第 6 条）会把 Error 打出来，其余不能有 |
 | G5 数据可复现 | 数字附场景/数量/环境 | report 里写清「100 件 / EditMode / 本机」 |
@@ -583,7 +604,7 @@ git commit -m "feat(w2.1): 三层数据建模 + RoomModel（版本/事件）+ 5 
 - [ ] `AllocateId` 单调递增，且 `Add` 传入更大 id 时会顶上去
 - [ ] 5 条测试命名与 8.2 一致，断言都带消息
 - [ ] 全量 50/50；`Docs/w2-report.md` 四段写完；三张截图放进 `Docs/media/`
-- [ ] `Assets/RoomKit/Gameplay/RoomKit.Gameplay.asmdef` 存在且引用正确
+- [ ] `Assets/Gameplay/PetParty.Gameplay.asmdef` 存在且引用正确
 - [ ] 没有手改 `Config/Generated/*`（生成物只读）
 
 ---
@@ -592,9 +613,9 @@ git commit -m "feat(w2.1): 三层数据建模 + RoomModel（版本/事件）+ 5 
 
 | 症状 | 先看这里 | 大概率原因 |
 |---|---|---|
-| 编译不过，提示找不到 `FurnitureRow` | 第 3 节 | 适配器在 Runtime 里 / asmdef 没引用 Generated |
-| 编译不过，提示循环引用 | 第 3.1 节 | 给 Runtime 加了 Generated 引用 |
-| 测试数还是 45 | asmdef | Tests 程序集没引用 `RoomKit.Gameplay`，或文件不在 `Tests/EditMode/` |
+| 编译不过，提示找不到 `FurnitureRow` | 第 3 节 | 适配器在 Scripts 里 / asmdef 没引用 Generated |
+| 编译不过，提示循环引用 | 第 3.1 节 | 给 Scripts 加了 Generated 引用 |
+| 测试数还是 45 | asmdef | Tests 程序集没引用 `PetParty.Gameplay`，或文件不在 `Tests/EditMode/` |
 | 第 3 条挂：Version 不是 2 | 7.2 | `SetPose` 里先 `Version++` 再比较位姿 |
 | 第 5 条挂：只收到 2 次 | 8.2 第 5 条 | `SetPose` 传了相同位姿，被「幂等」逻辑挡掉 |
 | 中文注释乱码 | Unity 导入设置 | 文件存成 UTF-8 无 BOM |
@@ -607,10 +628,10 @@ git commit -m "feat(w2.1): 三层数据建模 + RoomModel（版本/事件）+ 5 
 <summary>展开看参考代码</summary>
 
 ```csharp
-// Runtime/Placement/Pose2.cs
+// Scripts/Placement/Pose2.cs
 using UnityEngine;
 
-namespace RoomKit.Placement
+namespace PetParty.Placement
 {
     /// <summary>房间局部平面上的位姿：只绕 Y 轴、缩放走档位。</summary>
     public readonly struct Pose2
@@ -648,8 +669,8 @@ namespace RoomKit.Placement
 ```
 
 ```csharp
-// Runtime/Placement/FurnitureRecord.cs
-namespace RoomKit.Placement
+// Scripts/Placement/FurnitureRecord.cs
+namespace PetParty.Placement
 {
     /// <summary>房间里的一个家具实例。只存能重建世界的最小集，不含 Transform。</summary>
     public readonly struct FurnitureRecord
@@ -676,10 +697,10 @@ namespace RoomKit.Placement
 ```
 
 ```csharp
-// Runtime/Placement/FurnitureDef.cs
+// Scripts/Placement/FurnitureDef.cs
 using System.Collections.Generic;
 
-namespace RoomKit.Placement
+namespace PetParty.Placement
 {
     public enum FurniturePlacement { Floor, Wall }
 
@@ -722,11 +743,11 @@ namespace RoomKit.Placement
 ```
 
 ```csharp
-// Runtime/Placement/RoomModel.cs
+// Scripts/Placement/RoomModel.cs
 using System;
 using System.Collections.Generic;
 
-namespace RoomKit.Placement
+namespace PetParty.Placement
 {
     public enum RoomChangeKind { Added, Removed, PoseChanged }
 
@@ -818,11 +839,11 @@ namespace RoomKit.Placement
 // Gameplay/ConfigFurnitureDefSource.cs
 using System;
 using System.Collections.Generic;
-using RoomKit.Config;
-using RoomKit.Config.Generated;
-using RoomKit.Core;
+using PetParty.Config;
+using PetParty.Config.Generated;
+using PetParty.Core;
 
-namespace RoomKit.Placement
+namespace PetParty.Placement
 {
     /// <summary>把生成的 FurnitureRow 映射成 FurnitureDef。坏行 Log.E + 跳过，不抛。</summary>
     public sealed class ConfigFurnitureDefSource : IFurnitureDefSource

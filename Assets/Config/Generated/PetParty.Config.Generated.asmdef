@@ -1,0 +1,16 @@
+{
+    "name": "PetParty.Config.Generated",
+    "rootNamespace": "PetParty.Config.Generated",
+    "references": [
+        "PetParty.Scripts"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

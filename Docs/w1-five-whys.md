@@ -27,7 +27,7 @@
 
 ## Q1｜EventBus：派发前为什么必须 `Snapshot()`？
 
-**代码位置**：`Assets/RoomKit/Runtime/Events/EventBus.cs:150`（`Dispatch`）、`:60-68`（`Snapshot`）、`:46-53`（优先级插入）
+**代码位置**：`Assets/Scripts/Events/EventBus.cs:150`（`Dispatch`）、`:60-68`（`Snapshot`）、`:46-53`（优先级插入）
 
 **【30 秒版】**（2–3 句：先给结论，再说机制）
 
@@ -61,7 +61,7 @@
 
 ## Q2｜ResLoader：为什么在 provider 之上还要包一层引用计数？
 
-**代码位置**：`Assets/RoomKit/Runtime/Res/ResLoader.cs:42-47`（设计理由）、`:72-88`（并发合并）、`:110-114`（失败清理）、`:139-143`（`Keep`）
+**代码位置**：`Assets/Scripts/Res/ResLoader.cs:42-47`（设计理由）、`:72-88`（并发合并）、`:110-114`（失败清理）、`:139-143`（`Keep`）
 
 **【30 秒版】**
 
@@ -99,7 +99,7 @@
 
 ## Q3｜UIManager：为什么每层一个 Canvas？Panel 和 Popup 为什么语义不同？
 
-**代码位置**：`Assets/RoomKit/Runtime/UI/UIManager.cs:11-18`（层定义）、`:103-107`（设计理由）、`:161-165`（防连点）、`:196-201`（Panel 替换）、`:239-244`（缓存/销毁）
+**代码位置**：`Assets/Scripts/UI/UIManager.cs:11-18`（层定义）、`:103-107`（设计理由）、`:161-165`（防连点）、`:196-201`（Panel 替换）、`:239-244`（缓存/销毁）
 
 **【30 秒版】**
 
@@ -134,7 +134,7 @@ DrawCall在 Canvas 重建之后，可以用unity的frame debug查看批次情况
 
 ## Q4｜Game：为什么用 DI 组合根，而不是 ServiceLocator？关停为什么先置空再 Dispose？
 
-**代码位置**：`Assets/RoomKit/Runtime/Core/Game.cs:19-23`（设计说明）、`:47-111`（Init）、`:94`（一次解析）、`:163-176`（Shutdown）
+**代码位置**：`Assets/Scripts/Core/Game.cs:19-23`（设计说明）、`:47-111`（Init）、`:94`（一次解析）、`:163-176`（Shutdown）
 
 **【30 秒版】**
 
@@ -168,7 +168,7 @@ DrawCall在 Canvas 重建之后，可以用unity的frame debug查看批次情况
 
 ## Q5｜ConfigService：为什么手写 CSV 解析，不用 JsonUtility / 反射？
 
-**代码位置**：`Assets/RoomKit/Runtime/Config/ConfigService.cs:12-17`（为什么不用反射）、`:36-38`（为什么不用 JsonUtility）、`Csv.Parse` 的引号/转义处理
+**代码位置**：`Assets/Scripts/Config/ConfigService.cs:12-17`（为什么不用反射）、`:36-38`（为什么不用 JsonUtility）、`Csv.Parse` 的引号/转义处理
 
 **【30 秒版】**
 
@@ -203,7 +203,7 @@ DrawCall在 Canvas 重建之后，可以用unity的frame debug查看批次情况
 ## 备选题（可选，做了加分）
 
 **TimerService：为什么不用协程？**
-代码位置：`Assets/RoomKit/Runtime/Timing/TimerService.cs:12-20`
+代码位置：`Assets/Scripts/Timing/TimerService.cs:12-20`
 
 - 30 秒版：
 

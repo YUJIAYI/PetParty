@@ -72,7 +72,7 @@
 - 表头即 schema（`name:type`），生成强类型 Row + 注册表 + schemaHash；
 - 编辑器直读 CSV、包内读 `ConfigBin/*.bytes`（`RKC1` 魔数 + hash + 行数），`ForceBinary` 可提前验证打包路径；
 - `ConfigBuildHook` 在打包前重导二进制，类型错/主键重复直接中断构建；
-- 新增一张表 = 写 CSV + `RoomKit/Config/Rebuild All`，零手写 Row。
+- 新增一张表 = 写 CSV + `PetParty/Config/Rebuild All`，零手写 Row。
 
 ---
 

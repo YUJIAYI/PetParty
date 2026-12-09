@@ -1,4 +1,4 @@
-# Pepey · RoomKit 八周实施计划（v2：手写 → 接入）
+# PetParty 八周实施计划（v2：手写 → 接入）
 
 > **双轨制**：W1–W4 **手写**，把原理吃透（放置、命令、存档、交互、合批、输入抽象）；
 > W5–W6 **逐个接入** Addressables / Input System / URP / xLua，每接一个都留前后对比；
@@ -63,7 +63,7 @@ W1 原理+底座 ──→ W2 放置 ──→ W3 命令/存档/交互 ──→
 | Unity | **2022.3.42f1c1** | 对应 URP 14.0.x / Input System 1.7.x / Addressables 1.21.x |
 | 渲染 | Built-in RP | W1–W4 用内置合批；W6 迁 URP |
 | DI | Reflex 14.4.0 | `Game.Container` 直接用 |
-| 框架 | RoomKit M0 已落地 | `Game/EventBus/ResLoader/PoolManager/UIManager/Timer/Config` + 5 组测试 |
+| 框架 | PetParty M0 已落地 | `Game/EventBus/ResLoader/PoolManager/UIManager/Timer/Config` + 5 组测试 |
 | 资源 | `IAssetProvider`（当前 Resources 实现） | W5 换 Addressables，**ResLoader 不应改** |
 | 输入 | Legacy Input + EventSystem | W4 写 `IInputSource` 抽象，W5 换 Input System |
 | 热更 | 无 xLua | W6 接入，`ILogicModule` 作为边界 |
@@ -107,7 +107,7 @@ W1 原理+底座 ──→ W2 放置 ──→ W3 命令/存档/交互 ──→
 
 ### 2.4 交付物
 
-`Runtime/Diagnostics/FrameProbe.cs`、`Docs/w1-five-whys.md`（填完）、`Docs/w1-tech-cards.md`（**只填阶段一：每技术 3 行预告**）、`Docs/w1-report.md`。
+`Scripts/Diagnostics/FrameProbe.cs`、`Docs/w1-five-whys.md`（填完）、`Docs/w1-tech-cards.md`（**只填阶段一：每技术 3 行预告**）、`Docs/w1-report.md`。
 
 > 五道题的**作答卷**在 [w1-five-whys.md](./w1-five-whys.md)：直接在空行里写，写完发我逐题打分（≥20 分进 W2）。
 > 四张技术卡分两阶段：**W1 只写「阶段一」三行预告**（不画图、不答题）；**阶段二的图 + 12 题挪到 W5/W6 接入后验收**——没接过的东西画不出真图，先画只会变成抄概念。
@@ -144,9 +144,11 @@ W1 原理+底座 ──→ W2 放置 ──→ W3 命令/存档/交互 ──→
 
 ### 3.4 交付物
 
-`Runtime/Placement/`（`RoomModel`、`PlacementController`、`PlacementValidator`、`SpatialGrid`、`Obb2`）、`Tests/EditMode/`（`ObbTests` 12 例、`SpatialGridTests`、`PlacementValidatorTests`）、`Docs/w2-report.md`、100 件录屏。
+`Scripts/Placement/`（`RoomModel`、`PlacementController`、`PlacementValidator`、`SpatialGrid`、`Obb2`）、`Tests/EditMode/`（`ObbTests` 12 例、`SpatialGridTests`、`PlacementValidatorTests`）、`Docs/w2-report.md`、100 件录屏。
 
-> **程序集修正（2026-12-09，看到实际 asmdef 后）**：`RoomKit.Config.Generated` 单向引用 `RoomKit.Runtime`，所以 `Runtime` 不能反向引用生成物——把 `FurnitureRow` 映射成 `FurnitureDef` 的 `ConfigFurnitureDefSource` **不能放 Runtime**。改为新建 `Assets/RoomKit/Gameplay/`（asmdef `RoomKit.Gameplay`，引用 Runtime + Config.Generated），数据类仍在 `Runtime/Placement/`。详见 [w2-d1-tutorial.md](./w2-d1-tutorial.md) §3。
+> **程序集修正（2026-12-09）**：`PetParty.Config.Generated` 单向引用 `PetParty.Scripts`，所以 `Scripts` 不能反向引用生成物——把 `FurnitureRow` 映射成 `FurnitureDef` 的 `ConfigFurnitureDefSource` **不能放 Scripts**。改为新建 `Assets/Gameplay/`（asmdef `PetParty.Gameplay`，引用 `PetParty.Scripts` + `PetParty.Config.Generated`），数据类仍在 `Scripts/Placement/`。详见 [w2-d1-tutorial.md](./w2-d1-tutorial.md) §3。
+>
+> 同日完成结构重构：`Assets/RoomKit/Runtime/` → `Assets/Scripts/`，`Assets/RoomKit/<X>/` → `Assets/<X>/`（Config/Editor/Resources/Samples/Tests），程序集 `RoomKit.*` → `PetParty.*`，命名空间 `RoomKit.*` → `PetParty.*`，Product Name → `PetParty`。
 
 ---
 
@@ -177,7 +179,7 @@ W1 原理+底座 ──→ W2 放置 ──→ W3 命令/存档/交互 ──→
 
 ### 4.4 交付物
 
-`Runtime/Commands/`、`Runtime/Save/`、`Runtime/Interaction/`；测试 `CommandStackTests`（200 步）、`SaveMigrationTests`（v1→v3）、`InteractScoringTests`；`Docs/w3-report.md`。
+`Scripts/Commands/`、`Scripts/Save/`、`Scripts/Interaction/`；测试 `CommandStackTests`（200 步）、`SaveMigrationTests`（v1→v3）、`InteractScoringTests`；`Docs/w3-report.md`。
 
 ---
 
@@ -224,7 +226,7 @@ W1 原理+底座 ──→ W2 放置 ──→ W3 命令/存档/交互 ──→
 | # | 任务 | 时长 | 要点 | 验收 |
 |---|---|---|---|---|
 | 5.1 | Addressables 接入 | 7h | 装包 → 分组（config/furniture/ui）→ 写 `AddressablesAssetProvider` → 切 `Game.Init` → 本地 Hosting 模拟远程 → Analyze 去重 | `ResLoader` 零改动；无 duplicate；远程断网有兜底 |
-| 5.2 | Input System 接入 | 5h | 装包 → `Active Input Handling = Both` → 建 `RoomKit.inputactions`（Player/UI 两张 Map）→ 写 `InputSystemSource : IInputSource` → `InputSystemUIInputModule` | 键鼠/手柄都能完成放置+撤销；热插拔图标切换 |
+| 5.2 | Input System 接入 | 5h | 装包 → `Active Input Handling = Both` → 建 `PetParty.inputactions`（Player/UI 两张 Map）→ 写 `InputSystemSource : IInputSource` → `InputSystemUIInputModule` | 键鼠/手柄都能完成放置+撤销；热插拔图标切换 |
 | 5.3 | 对比记录 | 2h | 按 05 文档 §5 填表：代码行数/改动面/bundle 数/加载耗时/内存/新增约束 | 两张表 + 结论各一句 |
 | 5.4 | 两张技术卡（**阶段二**） | 2h | Addressables / Input System：结构图 + 3 道必答题 + 前后对比；**回头对照 W1 阶段一写的三行预告，标出「猜错的地方」** | 每张 8 分，两张合计 ≥12/16 |
 
@@ -237,7 +239,7 @@ W1 原理+底座 ──→ W2 放置 ──→ W3 命令/存档/交互 ──→
 
 ### 6.4 交付物
 
-`AddressablesAssetProvider.cs`、`InputSystemSource.cs`、`RoomKit.inputactions`、`Docs/w5-report.md`（两张对比表）、远程加载录屏。
+`AddressablesAssetProvider.cs`、`InputSystemSource.cs`、`PetParty.inputactions`、`Docs/w5-report.md`（两张对比表）、远程加载录屏。
 
 ---
 
