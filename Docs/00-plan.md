@@ -299,7 +299,7 @@ URP Asset + `OutlineFeature.cs`、`Lua/` 脚本 + `GameApi`、`Docs/w6-report.md
 
 ### 10.1 你每周交四样
 
-1. **代码**：tag/branch（`w5-addressables-input`），commit 按知识点：`feat(w5.1): addressables provider`；**注意：`D:\Pepey\Pepey` 目前还没有 `.git`**，请先 `git init` + 把 W1 基线提交一次（否则 W5 的「零改动」没有 `git diff` 可证）；
+1. **代码**：tag/branch（`w5-addressables-input`），commit 按知识点：`feat(w5.1): addressables provider`；**注意：`D:\PetParty\PetParty` 目前还没有 `.git`**，请先 `git init` + 把 W1 基线提交一次（否则 W5 的「零改动」没有 `git diff` 可证）；
 2. **`Docs/wN-report.md`**：做了什么 / 3 个关键决定 / 数据 / 没做的；
 3. **测试**：纯逻辑必须有 EditMode 测试；
 4. **证据**：截图/录屏放 `Docs/media/`。

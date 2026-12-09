@@ -1,6 +1,6 @@
 # W2-D1 教程 · 数据层：Pose2 / FurnitureRecord / FurnitureDef / RoomModel
 
-> 适用：`D:\Pepey\Pepey`（Unity 2022.3.42f1c1，内置管线，Reflex）
+> 适用：`D:\PetParty\PetParty`（Unity 2022.3.42f1c1，内置管线，Reflex）
 > 对应验收：`Docs/06-acceptance.md` **2.1 数据分层** + 通用项 G1–G6
 > 预计工时：**3h**（概念 20min → 四个文件 2h → 5 条测试 40min）
 > 交付口径：`45 + 5 = 50` 条 EditMode 测试全绿
@@ -31,9 +31,9 @@
 
 ```powershell
 & "D:\Unity\Unity 2022.3.42f1c1\Editor\Unity.exe" -batchmode -nographics `
-  -projectPath "D:\Pepey\Pepey" -runTests -testPlatform EditMode `
-  -testResults "D:\Pepey\Pepey\Docs\media\editmode-results.xml" `
-  -logFile "D:\Pepey\Pepey\Docs\media\unity-test.log"
+  -projectPath "D:\PetParty\PetParty" -runTests -testPlatform EditMode `
+  -testResults "D:\PetParty\PetParty\Docs\media\editmode-results.xml" `
+  -logFile "D:\PetParty\PetParty\Docs\media\unity-test.log"
 ```
 
 > ⚠️ **别加 `-quit`**（会在跑测试前退出），**先退出 Unity 编辑器**（工程锁冲突）。
@@ -518,10 +518,10 @@ public class RoomModelTests
 
 ### 10.2 Commit（**注意：项目现在还没有 git 仓库**）
 
-我查过 `D:\Pepey\Pepey`，没有 `.git`。W5 验收 5.1 要「`git diff` 截图证明换 Provider 后业务层零改动」——没有历史就没法证明。**建议今天就花 3 分钟建仓库**，把 W1 的成果一起作为基线提交：
+我查过 `D:\PetParty\PetParty`，没有 `.git`。W5 验收 5.1 要「`git diff` 截图证明换 Provider 后业务层零改动」——没有历史就没法证明。**建议今天就花 3 分钟建仓库**，把 W1 的成果一起作为基线提交：
 
 ```powershell
-cd D:\Pepey\Pepey
+cd D:\PetParty\PetParty
 git init
 # 先放 .gitignore（Unity 必备，否则 Library/ 几万个文件会进版本库）
 @'
