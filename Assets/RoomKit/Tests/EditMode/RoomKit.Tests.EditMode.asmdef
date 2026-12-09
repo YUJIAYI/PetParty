@@ -1,0 +1,24 @@
+{
+    "name": "RoomKit.Tests.EditMode",
+    "rootNamespace": "RoomKit.Tests",
+    "references": [
+        "RoomKit.Runtime",
+        "RoomKit.Editor",
+        "RoomKit.Config.Generated",
+        "Reflex"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false,
+    "optionalUnityReferences": [
+        "TestAssemblies"
+    ]
+}

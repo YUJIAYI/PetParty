@@ -1,0 +1,6 @@
+id:int,name:string,sizeX:float,sizeZ:float,scaleMin:float,scaleMax:float,placement:string,canRotate:bool,kind:enum
+1001,wardrobe,1.0,0.6,0.5,2.0,floor,true,Storage
+1002,cat-bed,0.8,0.8,0.5,2.0,floor,true,Seat
+1003,painting,0.6,0.1,0.5,1.5,wall,false,Decor
+1004,shell-toilet,0.7,0.9,0.5,1.6,floor,false,Sanitary
+1005,pufferfish-stool,0.5,0.5,0.4,1.8,floor,true,Seat

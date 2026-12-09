@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="45" result="Passed" total="45" passed="45" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-08 12:28:44Z" end-time="2026-12-08 12:28:45Z" duration="0.1717834">
+  <test-suite type="TestSuite" id="1060" name="Pepey" fullname="Pepey" runstate="Runnable" testcasecount="45" result="Passed" start-time="2026-12-08 12:28:44Z" end-time="2026-12-08 12:28:45Z" duration="0.171783" total="45" passed="45" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties />
+    <test-suite type="Assembly" id="1113" name="RoomKit.Tests.EditMode.dll" fullname="D:/Pepey/Pepey/Library/ScriptAssemblies/RoomKit.Tests.EditMode.dll" runstate="Runnable" testcasecount="45" result="Passed" start-time="2026-12-08 12:28:44Z" end-time="2026-12-08 12:28:45Z" duration="0.158503" total="45" passed="45" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="8484" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+      </properties>
+      <test-suite type="TestSuite" id="1114" name="RoomKit" fullname="RoomKit" runstate="Runnable" testcasecount="45" result="Passed" start-time="2026-12-08 12:28:44Z" end-time="2026-12-08 12:28:45Z" duration="0.158095" total="45" passed="45" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1115" name="Tests" fullname="RoomKit.Tests" runstate="Runnable" testcasecount="45" result="Passed" start-time="2026-12-08 12:28:44Z" end-time="2026-12-08 12:28:45Z" duration="0.155350" total="45" passed="45" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1061" name="ConfigPipelineTests" fullname="RoomKit.Tests.ConfigPipelineTests" classname="RoomKit.Tests.ConfigPipelineTests" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-12-08 12:28:44Z" end-time="2026-12-08 12:28:44Z" duration="0.051159" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1073" name="BinaryHashMismatch_ThrowsInsteadOfReadingGarbage" fullname="RoomKit.Tests.ConfigPipelineTests.BinaryHashMismatch_ThrowsInsteadOfReadingGarbage" methodname="BinaryHashMismatch_ThrowsInsteadOfReadingGarbage" classname="RoomKit.Tests.ConfigPipelineTests" runstate="Runnable" seed="1803272155" result="Passed" start-time="2026-12-08 12:28:44Z" end-time="2026-12-08 12:28:44Z" duration="0.011180" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1070" name="BinaryHeader_HashMatchesGeneratedRow" fullname="RoomKit.Tests.ConfigPipelineTests.BinaryHeader_HashMatchesGeneratedRow" methodname="BinaryHeader_HashMatchesGeneratedRow" classname="RoomKit.Tests.ConfigPipelineTests" runstate="Runnable" seed="1192122875" result="Passed" start-time="2026-12-08 12:28:44Z" end-time="2026-12-08 12:28:44Z" duration="0.005475" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1067" name="CodeGenerator_IsDeterministic_AndContainsTypedMembers" fullname="RoomKit.Tests.ConfigPipelineTests.CodeGenerator_IsDeterministic_AndContainsTypedMembers" methodname="CodeGenerator_IsDeterministic_AndContainsTypedMembers" classname="RoomKit.Tests.ConfigPipelineTests" runstate="Runnable" seed="821405353" result="Passed" start-time="2026-12-08 12:28:44Z" end-time="2026-12-08 12:28:44Z" duration="0.009306" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1069" name="CodeGenerator_NormalizesIdCase_AndReservedMemberNames" fullname="RoomKit.Tests.ConfigPipelineTests.CodeGenerator_NormalizesIdCase_AndReservedMemberNames" methodname="CodeGenerator_NormalizesIdCase_AndReservedMemberNames" classname="RoomKit.Tests.ConfigPipelineTests" runstate="Runnable" seed="513907715" result="Passed" start-time="2026-12-08 12:28:44Z" end-time="2026-12-08 12:28:44Z" duration="0.000451" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1068" name="CodeGenerator_SanitizesOddColumnNames" fullname="RoomKit.Tests.ConfigPipelineTests.CodeGenerator_SanitizesOddColumnNames" methodname="CodeGenerator_SanitizesOddColumnNames" classname="RoomKit.Tests.ConfigPipelineTests" runstate="Runnable" seed="1140694709" result="Passed" start-time="2026-12-08 12:28:44Z" end-time="2026-12-08 12:28:44Z" duration="0.000361" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1072" name="ForceBinary_UsesBinarySource_WhenEnabled" fullname="RoomKit.Tests.ConfigPipelineTests.ForceBinary_UsesBinarySource_WhenEnabled" methodname="ForceBinary_UsesBinarySource_WhenEnabled" classname="RoomKit.Tests.ConfigPipelineTests" runstate="Runnable" seed="434640504" result="Passed" start-time="2026-12-08 12:28:44Z" end-time="2026-12-08 12:28:44Z" duration="0.003663" asserts="0">
+              <properties />
+              <output><![CDATA[[Config] 加载 furniture（binary）：5 行
+]]></output>
+            </test-case>
+            <test-case id="1071" name="G2_TextAndBinary_AreFieldEqual" fullname="RoomKit.Tests.ConfigPipelineTests.G2_TextAndBinary_AreFieldEqual" methodname="G2_TextAndBinary_AreFieldEqual" classname="RoomKit.Tests.ConfigPipelineTests" runstate="Runnable" seed="972675619" result="Passed" start-time="2026-12-08 12:28:44Z" end-time="2026-12-08 12:28:44Z" duration="0.005262" asserts="0">
+              <properties />
+              <output><![CDATA[[Config] 加载 furniture（csv）：5 行
+[Config] 加载 furniture（binary）：5 行
+]]></output>
+            </test-case>
+            <test-case id="1066" name="HeaderSchema_CommentAndBlankLines_AreSkipped" fullname="RoomKit.Tests.ConfigPipelineTests.HeaderSchema_CommentAndBlankLines_AreSkipped" methodname="HeaderSchema_CommentAndBlankLines_AreSkipped" classname="RoomKit.Tests.ConfigPipelineTests" runstate="Runnable" seed="1855214459" result="Passed" start-time="2026-12-08 12:28:44Z" end-time="2026-12-08 12:28:44Z" duration="0.000229" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1065" name="HeaderSchema_DuplicateId_IsRejected" fullname="RoomKit.Tests.ConfigPipelineTests.HeaderSchema_DuplicateId_IsRejected" methodname="HeaderSchema_DuplicateId_IsRejected" classname="RoomKit.Tests.ConfigPipelineTests" runstate="Runnable" seed="913571717" result="Passed" start-time="2026-12-08 12:28:44Z" end-time="2026-12-08 12:28:44Z" duration="0.000455" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1064" name="HeaderSchema_RequiresIntId" fullname="RoomKit.Tests.ConfigPipelineTests.HeaderSchema_RequiresIntId" methodname="HeaderSchema_RequiresIntId" classname="RoomKit.Tests.ConfigPipelineTests" runstate="Runnable" seed="301662231" result="Passed" start-time="2026-12-08 12:28:44Z" end-time="2026-12-08 12:28:44Z" duration="0.000336" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1062" name="HeaderSchema_SupportsArbitraryColumnsAndOrder" fullname="RoomKit.Tests.ConfigPipelineTests.HeaderSchema_SupportsArbitraryColumnsAndOrder" methodname="HeaderSchema_SupportsArbitraryColumnsAndOrder" classname="RoomKit.Tests.ConfigPipelineTests" runstate="Runnable" seed="1146033211" result="Passed" start-time="2026-12-08 12:28:44Z" end-time="2026-12-08 12:28:44Z" duration="0.000623" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1063" name="HeaderSchema_UnknownType_PointsAtColumn" fullname="RoomKit.Tests.ConfigPipelineTests.HeaderSchema_UnknownType_PointsAtColumn" methodname="HeaderSchema_UnknownType_PointsAtColumn" classname="RoomKit.Tests.ConfigPipelineTests" runstate="Runnable" seed="1934968183" result="Passed" start-time="2026-12-08 12:28:44Z" end-time="2026-12-08 12:28:44Z" duration="0.000266" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1074" name="TextMode_LoadsGeneratedRow_FromSchemaHeader" fullname="RoomKit.Tests.ConfigPipelineTests.TextMode_LoadsGeneratedRow_FromSchemaHeader" methodname="TextMode_LoadsGeneratedRow_FromSchemaHeader" classname="RoomKit.Tests.ConfigPipelineTests" runstate="Runnable" seed="1915467554" result="Passed" start-time="2026-12-08 12:28:44Z" end-time="2026-12-08 12:28:44Z" duration="0.000744" asserts="0">
+              <properties />
+              <output><![CDATA[[Config] 加载 furniture（csv）：1 行
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1075" name="ConfigServiceTests" fullname="RoomKit.Tests.ConfigServiceTests" classname="RoomKit.Tests.ConfigServiceTests" runstate="Runnable" testcasecount="10" result="Passed" start-time="2026-12-08 12:28:44Z" end-time="2026-12-08 12:28:44Z" duration="0.010937" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1082" name="Load_DuplicateId_KeepsFirst" fullname="RoomKit.Tests.ConfigServiceTests.Load_DuplicateId_KeepsFirst" methodname="Load_DuplicateId_KeepsFirst" classname="RoomKit.Tests.ConfigServiceTests" runstate="Runnable" seed="154957207" result="Passed" start-time="2026-12-08 12:28:44Z" end-time="2026-12-08 12:28:44Z" duration="0.002512" asserts="0">
+              <properties />
+              <output><![CDATA[[Config] t 出现重复 Id=1，后者被忽略
+[Config] 加载 t（csv）：1 行
+]]></output>
+            </test-case>
+            <test-case id="1080" name="Load_MissingText_DoesNotPoisonCache" fullname="RoomKit.Tests.ConfigServiceTests.Load_MissingText_DoesNotPoisonCache" methodname="Load_MissingText_DoesNotPoisonCache" classname="RoomKit.Tests.ConfigServiceTests" runstate="Runnable" seed="1520397942" result="Passed" start-time="2026-12-08 12:28:44Z" end-time="2026-12-08 12:28:44Z" duration="0.000804" asserts="0">
+              <properties />
+              <output><![CDATA[[Config] 加载 furniture（csv）：2 行
+]]></output>
+            </test-case>
+            <test-case id="1079" name="Load_MissingText_Throws" fullname="RoomKit.Tests.ConfigServiceTests.Load_MissingText_Throws" methodname="Load_MissingText_Throws" classname="RoomKit.Tests.ConfigServiceTests" runstate="Runnable" seed="1244075055" result="Passed" start-time="2026-12-08 12:28:44Z" end-time="2026-12-08 12:28:44Z" duration="0.000513" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1076" name="Load_ParsesRows" fullname="RoomKit.Tests.ConfigServiceTests.Load_ParsesRows" methodname="Load_ParsesRows" classname="RoomKit.Tests.ConfigServiceTests" runstate="Runnable" seed="883691759" result="Passed" start-time="2026-12-08 12:28:44Z" end-time="2026-12-08 12:28:44Z" duration="0.000969" asserts="0">
+              <properties />
+              <output><![CDATA[[Config] 加载 furniture（csv）：2 行
+]]></output>
+            </test-case>
+            <test-case id="1078" name="Load_ReadsKeyWithConfigPrefix" fullname="RoomKit.Tests.ConfigServiceTests.Load_ReadsKeyWithConfigPrefix" methodname="Load_ReadsKeyWithConfigPrefix" classname="RoomKit.Tests.ConfigServiceTests" runstate="Runnable" seed="761913182" result="Passed" start-time="2026-12-08 12:28:44Z" end-time="2026-12-08 12:28:44Z" duration="0.001097" asserts="0">
+              <properties />
+              <output><![CDATA[[Config] 加载 furniture（csv）：2 行
+]]></output>
+            </test-case>
+            <test-case id="1085" name="Load_SameTableWithDifferentRowType_Throws" fullname="RoomKit.Tests.ConfigServiceTests.Load_SameTableWithDifferentRowType_Throws" methodname="Load_SameTableWithDifferentRowType_Throws" classname="RoomKit.Tests.ConfigServiceTests" runstate="Runnable" seed="1611537850" result="Passed" start-time="2026-12-08 12:28:44Z" end-time="2026-12-08 12:28:44Z" duration="0.000724" asserts="0">
+              <properties />
+              <output><![CDATA[[Config] 加载 furniture（csv）：2 行
+]]></output>
+            </test-case>
+            <test-case id="1077" name="Load_SecondCall_HitsCache" fullname="RoomKit.Tests.ConfigServiceTests.Load_SecondCall_HitsCache" methodname="Load_SecondCall_HitsCache" classname="RoomKit.Tests.ConfigServiceTests" runstate="Runnable" seed="241407173" result="Passed" start-time="2026-12-08 12:28:44Z" end-time="2026-12-08 12:28:44Z" duration="0.000580" asserts="0">
+              <properties />
+              <output><![CDATA[[Config] 加载 furniture（csv）：2 行
+]]></output>
+            </test-case>
+            <test-case id="1083" name="Load_SkipsBlankLine" fullname="RoomKit.Tests.ConfigServiceTests.Load_SkipsBlankLine" methodname="Load_SkipsBlankLine" classname="RoomKit.Tests.ConfigServiceTests" runstate="Runnable" seed="888582158" result="Passed" start-time="2026-12-08 12:28:44Z" end-time="2026-12-08 12:28:44Z" duration="0.000546" asserts="0">
+              <properties />
+              <output><![CDATA[[Config] 加载 t（csv）：1 行
+]]></output>
+            </test-case>
+            <test-case id="1084" name="Reload_DropsCache_SoNextLoadRefetches" fullname="RoomKit.Tests.ConfigServiceTests.Reload_DropsCache_SoNextLoadRefetches" methodname="Reload_DropsCache_SoNextLoadRefetches" classname="RoomKit.Tests.ConfigServiceTests" runstate="Runnable" seed="2038526759" result="Passed" start-time="2026-12-08 12:28:44Z" end-time="2026-12-08 12:28:44Z" duration="0.001236" asserts="0">
+              <properties />
+              <output><![CDATA[[Config] 加载 furniture（csv）：2 行
+[Config] 加载 furniture（csv）：2 行
+]]></output>
+            </test-case>
+            <test-case id="1081" name="TryLoad_MissingText_ReturnsFalseAndNull" fullname="RoomKit.Tests.ConfigServiceTests.TryLoad_MissingText_ReturnsFalseAndNull" methodname="TryLoad_MissingText_ReturnsFalseAndNull" classname="RoomKit.Tests.ConfigServiceTests" runstate="Runnable" seed="44237395" result="Passed" start-time="2026-12-08 12:28:44Z" end-time="2026-12-08 12:28:44Z" duration="0.000373" asserts="0">
+              <properties />
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1086" name="ConfigThroughResLoaderTests" fullname="RoomKit.Tests.ConfigThroughResLoaderTests" classname="RoomKit.Tests.ConfigThroughResLoaderTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-08 12:28:44Z" end-time="2026-12-08 12:28:44Z" duration="0.004371" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1088" name="MissingAsset_TryLoadFails_AndLoadThrows" fullname="RoomKit.Tests.ConfigThroughResLoaderTests.MissingAsset_TryLoadFails_AndLoadThrows" methodname="MissingAsset_TryLoadFails_AndLoadThrows" classname="RoomKit.Tests.ConfigThroughResLoaderTests" runstate="Runnable" seed="1278864377" result="Passed" start-time="2026-12-08 12:28:44Z" end-time="2026-12-08 12:28:44Z" duration="0.001062" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1087" name="PreloadOnce_ThenReadSynchronously" fullname="RoomKit.Tests.ConfigThroughResLoaderTests.PreloadOnce_ThenReadSynchronously" methodname="PreloadOnce_ThenReadSynchronously" classname="RoomKit.Tests.ConfigThroughResLoaderTests" runstate="Runnable" seed="538121124" result="Passed" start-time="2026-12-08 12:28:44Z" end-time="2026-12-08 12:28:44Z" duration="0.002687" asserts="0">
+              <properties />
+              <output><![CDATA[[Config] 加载 furniture（csv）：1 行
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1107" name="CsvTests" fullname="RoomKit.Tests.CsvTests" classname="RoomKit.Tests.CsvTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-08 12:28:44Z" end-time="2026-12-08 12:28:44Z" duration="0.001602" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1111" name="Parse_CrLf_And_EmptyLines" fullname="RoomKit.Tests.CsvTests.Parse_CrLf_And_EmptyLines" methodname="Parse_CrLf_And_EmptyLines" classname="RoomKit.Tests.CsvTests" runstate="Runnable" seed="870993894" result="Passed" start-time="2026-12-08 12:28:44Z" end-time="2026-12-08 12:28:44Z" duration="0.000282" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1110" name="Parse_EscapedQuote" fullname="RoomKit.Tests.CsvTests.Parse_EscapedQuote" methodname="Parse_EscapedQuote" classname="RoomKit.Tests.CsvTests" runstate="Runnable" seed="1061315245" result="Passed" start-time="2026-12-08 12:28:44Z" end-time="2026-12-08 12:28:44Z" duration="0.000135" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1112" name="Parse_IgnoresBomInHeader" fullname="RoomKit.Tests.CsvTests.Parse_IgnoresBomInHeader" methodname="Parse_IgnoresBomInHeader" classname="RoomKit.Tests.CsvTests" runstate="Runnable" seed="2054003916" result="Passed" start-time="2026-12-08 12:28:44Z" end-time="2026-12-08 12:28:44Z" duration="0.000126" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1109" name="Parse_QuotedCell_KeepsComma" fullname="RoomKit.Tests.CsvTests.Parse_QuotedCell_KeepsComma" methodname="Parse_QuotedCell_KeepsComma" classname="RoomKit.Tests.CsvTests" runstate="Runnable" seed="1283754776" result="Passed" start-time="2026-12-08 12:28:44Z" end-time="2026-12-08 12:28:44Z" duration="0.000138" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1108" name="Parse_SimpleRows" fullname="RoomKit.Tests.CsvTests.Parse_SimpleRows" methodname="Parse_SimpleRows" classname="RoomKit.Tests.CsvTests" runstate="Runnable" seed="328823778" result="Passed" start-time="2026-12-08 12:28:44Z" end-time="2026-12-08 12:28:44Z" duration="0.000143" asserts="0">
+              <properties />
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1089" name="EventBusTests" fullname="RoomKit.Tests.EventBusTests" classname="RoomKit.Tests.EventBusTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-12-08 12:28:44Z" end-time="2026-12-08 12:28:44Z" duration="0.010967" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1091" name="Bind_ThenDispatch_ReceivesPayload" fullname="RoomKit.Tests.EventBusTests.Bind_ThenDispatch_ReceivesPayload" methodname="Bind_ThenDispatch_ReceivesPayload" classname="RoomKit.Tests.EventBusTests" runstate="Runnable" seed="1192398801" result="Passed" start-time="2026-12-08 12:28:44Z" end-time="2026-12-08 12:28:44Z" duration="0.001470" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1094" name="BindDuringDispatch_IsNotCalledInSameDispatch" fullname="RoomKit.Tests.EventBusTests.BindDuringDispatch_IsNotCalledInSameDispatch" methodname="BindDuringDispatch_IsNotCalledInSameDispatch" classname="RoomKit.Tests.EventBusTests" runstate="Runnable" seed="1633604343" result="Passed" start-time="2026-12-08 12:28:44Z" end-time="2026-12-08 12:28:44Z" duration="0.000312" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1090" name="Dispatch_WithoutBinding_DoesNotThrow" fullname="RoomKit.Tests.EventBusTests.Dispatch_WithoutBinding_DoesNotThrow" methodname="Dispatch_WithoutBinding_DoesNotThrow" classname="RoomKit.Tests.EventBusTests" runstate="Runnable" seed="827800066" result="Passed" start-time="2026-12-08 12:28:44Z" end-time="2026-12-08 12:28:44Z" duration="0.000665" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1092" name="Dispose_StopsReceiving" fullname="RoomKit.Tests.EventBusTests.Dispose_StopsReceiving" methodname="Dispose_StopsReceiving" classname="RoomKit.Tests.EventBusTests" runstate="Runnable" seed="379487820" result="Passed" start-time="2026-12-08 12:28:44Z" end-time="2026-12-08 12:28:44Z" duration="0.000249" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1095" name="DisposeDuringDispatch_IsSafe" fullname="RoomKit.Tests.EventBusTests.DisposeDuringDispatch_IsSafe" methodname="DisposeDuringDispatch_IsSafe" classname="RoomKit.Tests.EventBusTests" runstate="Runnable" seed="1124378481" result="Passed" start-time="2026-12-08 12:28:44Z" end-time="2026-12-08 12:28:44Z" duration="0.000282" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1096" name="HandlerException_IsIsolated" fullname="RoomKit.Tests.EventBusTests.HandlerException_IsIsolated" methodname="HandlerException_IsIsolated" classname="RoomKit.Tests.EventBusTests" runstate="Runnable" seed="643653287" result="Passed" start-time="2026-12-08 12:28:44Z" end-time="2026-12-08 12:28:44Z" duration="0.003871" asserts="0">
+              <properties />
+              <output><![CDATA[[EventBus] 绑定者处理 Ping 抛异常（已隔离）：
+System.Exception: boom
+  at RoomKit.Tests.EventBusTests+<>c.<HandlerException_IsIsolated>b__8_0 (RoomKit.Tests.EventBusTests+Ping _) [0x00000] in D:\Pepey\Pepey\Assets\RoomKit\Tests\EditMode\EventBusTests.cs:113 
+  at RoomKit.Events.EventBus.Dispatch[T] (T evt) [0x00073] in D:\Pepey\Pepey\Assets\RoomKit\Runtime\Events\EventBus.cs:160 
+]]></output>
+            </test-case>
+            <test-case id="1093" name="HigherPriority_RunsFirst" fullname="RoomKit.Tests.EventBusTests.HigherPriority_RunsFirst" methodname="HigherPriority_RunsFirst" classname="RoomKit.Tests.EventBusTests" runstate="Runnable" seed="557174232" result="Passed" start-time="2026-12-08 12:28:44Z" end-time="2026-12-08 12:28:44Z" duration="0.000613" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1097" name="UnbindOwner_RemovesAllBindings" fullname="RoomKit.Tests.EventBusTests.UnbindOwner_RemovesAllBindings" methodname="UnbindOwner_RemovesAllBindings" classname="RoomKit.Tests.EventBusTests" runstate="Runnable" seed="353017384" result="Passed" start-time="2026-12-08 12:28:44Z" end-time="2026-12-08 12:28:44Z" duration="0.000979" asserts="0">
+              <properties />
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1098" name="GameCompositionTests" fullname="RoomKit.Tests.GameCompositionTests" classname="RoomKit.Tests.GameCompositionTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-08 12:28:44Z" end-time="2026-12-08 12:28:45Z" duration="0.066118" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1099" name="Init_BuildsTheWholeServiceGraph" fullname="RoomKit.Tests.GameCompositionTests.Init_BuildsTheWholeServiceGraph" methodname="Init_BuildsTheWholeServiceGraph" classname="RoomKit.Tests.GameCompositionTests" runstate="Runnable" seed="545840452" result="Passed" start-time="2026-12-08 12:28:44Z" end-time="2026-12-08 12:28:44Z" duration="0.061014" asserts="0">
+              <properties />
+              <output><![CDATA[[Game] 初始化完成
+Reflex LogLevel set to Info
+Container RoomKit disposed
+[Game] 已关闭
+]]></output>
+            </test-case>
+            <test-case id="1100" name="Init_KeepsExternalProviderAndUiFactory" fullname="RoomKit.Tests.GameCompositionTests.Init_KeepsExternalProviderAndUiFactory" methodname="Init_KeepsExternalProviderAndUiFactory" classname="RoomKit.Tests.GameCompositionTests" runstate="Runnable" seed="1750108901" result="Passed" start-time="2026-12-08 12:28:44Z" end-time="2026-12-08 12:28:45Z" duration="0.001623" asserts="0">
+              <properties />
+              <output><![CDATA[[Game] 初始化完成
+Container RoomKit disposed
+[Game] 已关闭
+]]></output>
+            </test-case>
+            <test-case id="1101" name="Shutdown_ClearsFacade_AndContainerCanBeRebuilt" fullname="RoomKit.Tests.GameCompositionTests.Shutdown_ClearsFacade_AndContainerCanBeRebuilt" methodname="Shutdown_ClearsFacade_AndContainerCanBeRebuilt" classname="RoomKit.Tests.GameCompositionTests" runstate="Runnable" seed="2134743122" result="Passed" start-time="2026-12-08 12:28:45Z" end-time="2026-12-08 12:28:45Z" duration="0.002637" asserts="0">
+              <properties />
+              <output><![CDATA[[Game] 初始化完成
+Container RoomKit disposed
+[Game] 已关闭
+[Game] 初始化完成
+Container RoomKit disposed
+[Game] 已关闭
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1102" name="TimerServiceTests" fullname="RoomKit.Tests.TimerServiceTests" classname="RoomKit.Tests.TimerServiceTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-08 12:28:45Z" end-time="2026-12-08 12:28:45Z" duration="0.005656" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1106" name="CallbackException_DoesNotBreakTick" fullname="RoomKit.Tests.TimerServiceTests.CallbackException_DoesNotBreakTick" methodname="CallbackException_DoesNotBreakTick" classname="RoomKit.Tests.TimerServiceTests" runstate="Runnable" seed="240687529" result="Passed" start-time="2026-12-08 12:28:45Z" end-time="2026-12-08 12:28:45Z" duration="0.003924" asserts="0">
+              <properties />
+              <output><![CDATA[[Timer] 定时器 1 回调异常，已移除：
+System.Exception: boom
+  at RoomKit.Tests.TimerServiceTests+<>c.<CallbackException_DoesNotBreakTick>b__3_0 () [0x00000] in D:\Pepey\Pepey\Assets\RoomKit\Tests\EditMode\TimerAndCsvTests.cs:69 
+  at RoomKit.Timing.TimerService.Tick (System.Single dt, System.Single unscaledDt) [0x000cf] in D:\Pepey\Pepey\Assets\RoomKit\Runtime\Timing\TimerService.cs:91 
+]]></output>
+            </test-case>
+            <test-case id="1105" name="Cancel_StopsFutureFiring" fullname="RoomKit.Tests.TimerServiceTests.Cancel_StopsFutureFiring" methodname="Cancel_StopsFutureFiring" classname="RoomKit.Tests.TimerServiceTests" runstate="Runnable" seed="1901705676" result="Passed" start-time="2026-12-08 12:28:45Z" end-time="2026-12-08 12:28:45Z" duration="0.000297" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1103" name="OneShot_FiresAfterDelay" fullname="RoomKit.Tests.TimerServiceTests.OneShot_FiresAfterDelay" methodname="OneShot_FiresAfterDelay" classname="RoomKit.Tests.TimerServiceTests" runstate="Runnable" seed="1445973485" result="Passed" start-time="2026-12-08 12:28:45Z" end-time="2026-12-08 12:28:45Z" duration="0.000303" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1104" name="Repeat_FiresEveryInterval" fullname="RoomKit.Tests.TimerServiceTests.Repeat_FiresEveryInterval" methodname="Repeat_FiresEveryInterval" classname="RoomKit.Tests.TimerServiceTests" runstate="Runnable" seed="33852845" result="Passed" start-time="2026-12-08 12:28:45Z" end-time="2026-12-08 12:28:45Z" duration="0.000191" asserts="0">
+              <properties />
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

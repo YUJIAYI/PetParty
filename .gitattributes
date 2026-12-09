@@ -1,0 +1,20 @@
+# 文本文件统一行尾，避免 Windows / macOS 协作时整文件 diff
+* text=auto
+
+# 二进制资源：不做行尾转换、不参与文本 diff
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.psd binary
+*.tga binary
+*.bytes binary
+*.dll binary
+*.fbx binary
+
+# Unity 的 YAML 场景/预制体保持 LF，减少合并冲突噪音
+*.unity text eol=lf
+*.prefab text eol=lf
+*.asset text eol=lf
+*.meta text eol=lf
+*.asmdef text eol=lf

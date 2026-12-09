@@ -1,0 +1,8 @@
+<linker>
+  <!--
+    Reflex 在 IL2CPP 下用 ConstructorInfo.Invoke 构造服务。
+    代码剥离看不到这条反射引用，可能把"从未被直接 new 过"的构造函数裁掉；
+    这里保留整个运行库，新增服务不用再改名单。
+  -->
+  <assembly fullname="RoomKit.Runtime" preserve="all" />
+</linker>
