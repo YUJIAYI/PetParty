@@ -147,6 +147,8 @@ W1 原理+底座 ──→ W2 放置 ──→ W3 命令/存档/交互 ──→
 `Scripts/Placement/`（`RoomModel`、`PlacementController`、`PlacementValidator`、`SpatialGrid`、`Obb2`）、`Tests/EditMode/`（`ObbTests` 12 例、`SpatialGridTests`、`PlacementValidatorTests`）、`Docs/w2-report.md`、100 件录屏。
 
 > **程序集修正（2026-12-09）**：`PetParty.Config.Generated` 单向引用 `PetParty.Scripts`，所以 `Scripts` 不能反向引用生成物——把 `FurnitureRow` 映射成 `FurnitureDef` 的 `ConfigFurnitureDefSource` **不能放 Scripts**。改为新建 `Assets/Gameplay/`（asmdef `PetParty.Gameplay`，引用 `PetParty.Scripts` + `PetParty.Config.Generated`），数据类仍在 `Scripts/Placement/`。详见 [w2-d1-tutorial.md](./w2-d1-tutorial.md) §3。
+
+> **D2 调整（2026-12-10）**：`PlacementController` 在 D2 先落地成 `GamePlay/PlacementPreviewer.cs`（Gameplay 程序集，临时直连提交），D5 再换成 `PlacementStateMachine`；纯数学拆到 `Scripts/Placement/PlacementMath.cs` 以便 EditMode 测试。详见 [w2-d2-tutorial.md](./w2-d2-tutorial.md) §3。
 >
 > 同日完成结构重构：`Assets/RoomKit/Runtime/` → `Assets/Scripts/`，`Assets/RoomKit/<X>/` → `Assets/<X>/`（Config/Editor/Resources/Samples/Tests），程序集 `RoomKit.*` → `PetParty.*`，命名空间 `RoomKit.*` → `PetParty.*`，Product Name → `PetParty`。
 

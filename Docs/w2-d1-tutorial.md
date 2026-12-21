@@ -3,7 +3,10 @@
 > 适用：`D:\PetParty\PetParty`（Unity 2022.3.42f1c1，内置管线，Reflex）
 > 对应验收：`Docs/06-acceptance.md` **2.1 数据分层** + 通用项 G1–G6
 > 预计工时：**3h**（概念 20min → 四个文件 2h → 5 条测试 40min）
-> 交付口径：`45 + 5 = 50` 条 EditMode 测试全绿
+> 交付口径：全量 EditMode 测试全绿、`failed="0"`（**条数见下行数字口径**）
+> **数字口径**：`55` 是 2026-12-10 13:43 的实测基线（45 W1 + 5 ConfigData + 5 `RoomModelTests`）。你后来又加了 `SetPose_InvalidPose_Rejected`，所以预期是 **56**（若把 `ConfigFurnitureDefSource_MapsWall` 写实则 57）。**以你实际跑出来的 XML 为准**，下文所有 `55/55` 按这个口径 +1。
+>
+> **2026-12-10 配置管线变更（必读）**：生成物新增了 `Assets/Config/Generated/ConfigData.cs` —— 全部表的静态入口，启动时一次 `ConfigData.PreloadAsync` 建好字典，业务直接 `ConfigData.GetFurniture(id)` / `ConfigData.Furnitures`。**业务侧不再自己 `Load<FurnitureRow>` + 建字典**，所以 §6.3 的适配器签名和附录 A 都跟着改了。
 
 ---
 
@@ -21,10 +24,10 @@
 
 | 检查项 | 怎么做 | 不通过会怎样 |
 |---|---|---|
-| 生成物在 | `Assets/Config/Generated/FurnitureRow.cs` 存在，且含 `SizeX/SizeZ/Placement/CanRotate/Kind` | 没有就先跑 `PetParty/Config/Rebuild All` |
+| 生成物在 | `Assets/Config/Generated/{FurnitureRow,ConfigData}.cs` 都存在；行类含 `SizeX/SizeZ/Placement/CanRotate/Kind` | 没有就先跑 `PetParty/Config/Rebuild All` |
 | 表数据在 | `Assets/Config/furniture.csv` 有 5 行（1001–1005） | 缺表则 `ConfigFurnitureDefSource` 拿到空字典 |
 | 程序集方向 | `PetParty.Config.Generated` → 引用 `PetParty.Scripts`（**单向**） | 见第 3 节，方向错了编译不过 |
-| 测试能跑 | 先跑一次全量，确认当前是 **45/45** | 基线不干净，加 5 条后分不清是谁挂的 |
+| 测试能跑 | 先跑一次全量，确认当前是 **55/55** | 基线不干净，加完 5 条后分不清是谁挂的 |
 | 编码 | 新文件全部 **UTF-8 无 BOM**（Unity 对 BOM 敏感） | 中文注释变乱码 |
 
 跑测试的命令（后面第 9 节还会细说）：
@@ -122,7 +125,7 @@ W3 的命令层、W7 的增量同步都要回答「**这份数据变了没有、
 
 ```
 PetParty.Config.Generated  ──引用──▶  PetParty.Scripts
-        （生成的 FurnitureRow）         （IConfigRow / ConfigService）
+        （生成的 FurnitureRow / ConfigData）    （IConfigRow / ConfigService）
 ```
 
 `PetParty.Scripts` **不能**反过来引用 `PetParty.Config.Generated`（会形成循环，Unity 直接报错）。
@@ -323,15 +326,24 @@ public sealed class ConfigFurnitureDefSource : IFurnitureDefSource
 {
     readonly Dictionary<int, FurnitureDef> _defs;
 
-    /// <summary>从配置服务读 furniture 表并映射；非法行 Log.E 后跳过，不影响其他行。</summary>
-    public ConfigFurnitureDefSource(ConfigService config);
+    /// <summary>从生成的 ConfigData 取 furniture 表并映射；未就绪或非法行 Log.E 后跳过，不影响其他行。</summary>
+    public ConfigFurnitureDefSource();
 
     public bool TryGet(int defId, out FurnitureDef def);
     public IReadOnlyCollection<FurnitureDef> All { get; }
 }
 ```
 
-**映射规则表**（照这个写，一条都不能少）：
+> **⚠️ 2026-12-10 起，取数方式变了 —— 构造函数不再接 `ConfigService`。**
+> 以前是「适配器自己 `config.Load<FurnitureRow>("furniture")` 再遍历」；现在 `ConfigData.PreloadAsync/Init` 在启动时已经把整表字典建好了，适配器只做两件事：**从 `ConfigData.Furnitures` 读行**、**校验 + 映射成 `FurnitureDef`**。
+> 三个好处，正好对上你的架构原则：
+> 1. **少一个依赖**：`ConfigFurnitureDefSource` 不再需要 `ConfigService`，启动顺序也从「先 Load 再 new」变成「先 `ConfigData.Init` 再 new」；
+> 2. **字典只建一次**：以前每 new 一个适配器就重建一份 `Dictionary<int, FurnitureRow>`，现在复用 `ConfigData` 里那份；
+> 3. **测试更好造**：测适配器时只 `ConfigData.Init(new ConfigService(假 source))`，不用把 `ConfigService` 传进构造函数。
+>
+> 实现时开头先判一次 `ConfigData.IsReady`：没就绪就 `Log.E("Placement", "配置未就绪，家具定义为空")` 并直接返回（留空表），**不要抛** —— 启动失败应该在配置层报，不该让房间层跟着崩。
+
+**映射规则表**（照这个写，一条都不能少；`row` = `ConfigData.Furnitures` 里的一行）：
 
 | 配置列 | 目标字段 | 规则 | 不合法时 |
 |---|---|---|---|
@@ -341,7 +353,7 @@ public sealed class ConfigFurnitureDefSource : IFurnitureDefSource
 | `scaleMin` / `scaleMax` | `ScaleMin` / `ScaleMax` | 必须 `0 < min ≤ max` | 跳过 |
 | `placement` | `Placement` | `"floor"` → Floor，`"wall"` → Wall（`Trim()` + 忽略大小写） | 跳过 |
 | `canRotate` | `CanRotate` | 直接取 | — |
-| `kind` | `Kind` | 直接取字符串 | — |
+| `kind` | `Kind` | 直接取字符串（`row.Kind.ToString()`，它是生成枚举） | — |
 
 **关键约定**：
 
@@ -476,9 +488,23 @@ public class RoomModelTests
 - 每句 `Assert` 带消息，说清「期望什么」，例如 `Assert.AreEqual(1, model.Version, "Add 成功应该 +1 版本");`
 - 一个用例只测一件事，**不要**在一条里既测 Add 又测 Remove（第 5 条测的是「事件次数」这一个横切点，属于例外）。
 
-### 8.3 可选第 6 条（加分，不计入 50/50）
+### 8.3 可选第 6 条（加分，不计入 55/55）
 
-`ConfigFurnitureDefSource_MapsRows_AndSkipsInvalid`：用 `DelegateConfigSource` 喂一段 CSV（含一条 `placement=ceiling` 的坏行），断言好行能查到、坏行被跳过（`All.Count == 2`）。
+`ConfigFurnitureDefSource_MapsRows_AndSkipsInvalid`：用 `new ConfigService(new DelegateConfigSource(_ => Encoding.UTF8.GetBytes(csv)))` 喂一段 CSV 字节 → `ConfigData.Init(config)` → `new ConfigFurnitureDefSource()`，断言好行能查到、坏行被跳过（`All.Count == 2`）。
+
+三件事必须做对，否则会互相污染：
+
+1. **`DelegateConfigSource` 收的是 `byte[]`**（二进制时代改的），不是 string → `Encoding.UTF8.GetBytes(...)`；旧测试里的 `Func<string,string>` 构造是兼容口子，新代码别再用。
+2. **`ConfigData` 是进程级静态入口** → 测试结束必须 `[TearDown] ConfigData.Clear()`，否则后一个用例会看到前一个塞进去的表（现有 `ConfigPipelineTests` 已经这么做了，照抄）。
+3. **坏行会 `Log.E`，而 UTF 默认把「未预期的 Error」判成测试失败** —— 不是「多一条日志」，是**整条用例红**。必须在触发之前声明预期：
+
+   ```csharp
+   UnityEngine.TestTools.LogAssert.Expect(
+       UnityEngine.LogType.Error,
+       new System.Text.RegularExpressions.Regex(@"家具 3 配置非法"));
+   ```
+
+   这条是验收时实测踩到的（2026-12-10）：探针第一次跑，`Probe_04` 直接失败在 `Log:E`，报 `Unhandled log message`。**任何会打 `Log.E` 的测试都必须配 `LogAssert.Expect`**。
 做了写进 report 的「加分」；不做不影响 2.1。
 
 ---
@@ -490,13 +516,14 @@ public class RoomModelTests
 3. 看 `Docs/media/editmode-results.xml` 第一行：
 
 ```
-<test-run ... total="50" passed="50" failed="0" ...>
+<test-run ... total="55" passed="55" failed="0" ...>
 ```
 
 | 现象 | 原因 | 处理 |
 |---|---|---|
-| `total="45"` | 新测试没编译进去（asmdef 没加 `PetParty.Gameplay` / 文件不在 Tests 目录） | 看 Console 编译错误 |
-| 编译错 `The type 'FurnitureRow' could not be found` | 适配器放错程序集了 | 检查它在 `Gameplay/` 且 asmdef 引用了 Generated |
+| `total="45"` | `ConfigData` 的 5 条没进来 | 生成物没重新生成 / 没被 add，跑 `Rebuild All` |
+| `total="50"` | 你的 `RoomModelTests` 没编译进去（asmdef 没加 `PetParty.Gameplay` / 文件不在 Tests 目录） | 看 Console 编译错误 |
+| 编译错 `The type 'FurnitureRow' could not be found` | 适配器放错程序集了 | 检查它在 `GamePlay/` 且 asmdef 引用了 Generated |
 | 编译错 `circular dependency` | 把 Generated 加进了 Scripts 的引用 | 撤销，按第 3 节做 |
 | 5 条里挂 1 条 | 大概率是事件次数/版本号语义 | 对照 7.2 的表逐行核 |
 
@@ -512,50 +539,38 @@ public class RoomModelTests
 | `Scripts/Placement/FurnitureRecord.cs` | 实例记录 |
 | `Scripts/Placement/FurnitureDef.cs` | 定义 + `IFurnitureDefSource` |
 | `Scripts/Placement/RoomModel.cs` | 容器 + 版本 + 事件 |
-| `Gameplay/ConfigFurnitureDefSource.cs` | 配置适配器 |
-| `Gameplay/PetParty.Gameplay.asmdef` | 新程序集 |
+| `GamePlay/ConfigFurnitureDefSource.cs` | 配置适配器（读 `ConfigData.Furnitures`） |
+| `GamePlay/PetParty.Gameplay.asmdef` | 新程序集 |
 | `Tests/EditMode/RoomModelTests.cs` | 5 条测试 |
 
-### 10.2 Commit（**注意：项目现在还没有 git 仓库**）
+### 10.2 Commit（仓库已建好，直接交）
 
-我查过 `D:\PetParty\PetParty`，没有 `.git`。W5 验收 5.1 要「`git diff` 截图证明换 Provider 后业务层零改动」——没有历史就没法证明。**建议今天就花 3 分钟建仓库**，把 W1 的成果一起作为基线提交：
+**不用再 `git init`** —— 仓库 2026-12-09 已建，W5 要用的「零改动」基线就是第一个提交 `a0b639a`。今天开工前的工作区是干净的（`git status` 无改动），所以你现在写下的每一行都能干净地归到今天的这个提交里：
 
 ```powershell
 cd D:\PetParty\PetParty
-git init
-# 先放 .gitignore（Unity 必备，否则 Library/ 几万个文件会进版本库）
-@'
-[Ll]ibrary/
-[Tt]emp/
-[Oo]bj/
-[Ll]ogs/
-[Uu]ser[Ss]ettings/
-*.csproj
-*.sln
-.vs/
-'@ | Set-Content -Encoding utf8 .gitignore
-
-git add .
-git commit -m "chore: W1 基线（M0 + FrameProbe + 配置管线）"
-```
-
-之后每天一个 commit，粒度按知识点：
-
-```bash
-git add .
+git add Assets/Scripts/Placement Assets/GamePlay Assets/Tests/EditMode Assets/Config
 git commit -m "feat(w2.1): 三层数据建模 + RoomModel（版本/事件）+ 5 条 EditMode 测试"
 ```
 
-> 不想用 git 也**不影响 2.1 通过**，但要接受：W5 的「零改动」只能靠口头说明，分数会低一档。W1 的四件套里 `Docs/media/` 证据不受影响。
+> 三个注意点：
+> 1. **`Assets/Config`** 也要 add —— 如果你顺手改动了 CSV 或重跑了 `Rebuild All`，生成物和 `schemaHash` 必须跟表一起进版本库，否则别人拉下来编译不过。
+> 2. 新增文件旁边的 `.meta` 已在你 add 的目录里，会一起进去，不要漏（漏了 Unity 每次重新生成 GUID）。
+> 3. **`Docs/w2-d1-tutorial.md` 这个文件本身也在版本库里**，改它单独提一个 `docs:` 提交，别混进功能提交。
+
+之后的粒度：一天一个 commit，按知识点拆（`feat(w2.2): 拾取与幽灵`、`feat(w2.3): OBB+SAT 12 用例` …），不要一天一个「update」。
 
 ### 10.3 `Docs/w2-report.md`（D1 部分，四段就够）
+
+> **模板已建好，直接填**：[w2-report.md](w2-report.md)。里面把「事实」和「你自己写的 `⬜`」分开了，D2–D5 继续往同一份文件追加小节，不要每周新建。
+> 下面是缩略版，只用作对照：
 
 ```markdown
 # W2 交付
 ## 做了什么（D1）
 - 三层数据：FurnitureDef（静态）/ FurnitureRecord（实例）/ RoomModel（容器+Version+Changed）
-- 适配器 ConfigFurnitureDefSource：生成 FurnitureRow → FurnitureDef，坏行 Log.E + 跳过
-- 5 条 EditMode 测试，全量 50/50
+- 适配器 ConfigFurnitureDefSource：ConfigData.Furnitures（FurnitureRow）→ FurnitureDef，坏行 Log.E + 跳过
+- 5 条 EditMode 测试，全量 55/55
 
 ## 三个关键决定（为什么，放弃了什么）
 1. Record 用 readonly struct —— 放弃「原地改位姿」的写法，换来字典内行为可预测
@@ -572,7 +587,9 @@ git commit -m "feat(w2.1): 三层数据建模 + RoomModel（版本/事件）+ 5 
 
 ### 10.4 证据（`Docs/media/`）
 
-- `w2-d1-tests.png` —— Test Runner 50/50 或 XML 第一行截图；
+> **2026-12-10 起，截图不再是必需项**：`06 §12` 已把 D1 的证据改成机器可复核的文件（XML + 证据汇总 md）。截图只在你想给面试官看时补。
+
+- `w2-d1-tests.png` —— Test Runner 55/55 或 XML 第一行截图（**可选**）；
 - `w2-d1-dump.png` —— 一段临时调试输出（或第 1 条测试的 `TestContext.WriteLine`）打印 100 件记录；
 - `w2-d1-scene.png` —— SampleScene 层级里**没有任何家具对象**（证明「加家具不改场景」）。
 
@@ -584,8 +601,8 @@ git commit -m "feat(w2.1): 三层数据建模 + RoomModel（版本/事件）+ 5 
 |---|---|---|
 | **2.1 数据分层** | 三层职责清晰；加家具不改场景 | 四个文件的职责表 + `w2-d1-scene.png` |
 | G1 交付齐全 | 代码 + report + 测试 + 证据 | 10.1–10.4 |
-| G2 分层 | 框架层不出现业务引用；玩法层不直接调 `LoadAsync` | 适配器走 `ConfigService`，Scripts 不引用 Generated |
-| G3 测试 | 纯逻辑有 EditMode 测试且全绿 | 5 条，50/50 |
+| G2 分层 | 框架层不出现业务引用；玩法层不直接调 `LoadAsync` | 适配器读 `ConfigData`（生成物）做映射，Scripts 不引用 Generated |
+| G3 测试 | 纯逻辑有 EditMode 测试且全绿 | 5 条，55/55 |
 | G4 无噪音 | Console 无新增 Error | 注意测试里 `Log.E` 的坏行用例（可选第 6 条）会把 Error 打出来，其余不能有 |
 | G5 数据可复现 | 数字附场景/数量/环境 | report 里写清「100 件 / EditMode / 本机」 |
 | G6 报告质量 | 3 个关键决定 + 没做的 | 10.3 模板 |
@@ -603,8 +620,9 @@ git commit -m "feat(w2.1): 三层数据建模 + RoomModel（版本/事件）+ 5 
 - [ ] `Records` 对外是 `IReadOnlyDictionary`
 - [ ] `AllocateId` 单调递增，且 `Add` 传入更大 id 时会顶上去
 - [ ] 5 条测试命名与 8.2 一致，断言都带消息
-- [ ] 全量 50/50；`Docs/w2-report.md` 四段写完；三张截图放进 `Docs/media/`
-- [ ] `Assets/Gameplay/PetParty.Gameplay.asmdef` 存在且引用正确
+- [ ] 适配器从 `ConfigData.Furnitures` 取数（不再 `Load<FurnitureRow>`），未就绪时 `Log.E` + 空表
+- [ ] 全量 55/55；`Docs/w2-report.md` 四段写完；三张截图放进 `Docs/media/`
+- [ ] `Assets/GamePlay/PetParty.Gameplay.asmdef` 存在且引用正确
 - [ ] 没有手改 `Config/Generated/*`（生成物只读）
 
 ---
@@ -615,7 +633,9 @@ git commit -m "feat(w2.1): 三层数据建模 + RoomModel（版本/事件）+ 5 
 |---|---|---|
 | 编译不过，提示找不到 `FurnitureRow` | 第 3 节 | 适配器在 Scripts 里 / asmdef 没引用 Generated |
 | 编译不过，提示循环引用 | 第 3.1 节 | 给 Scripts 加了 Generated 引用 |
-| 测试数还是 45 | asmdef | Tests 程序集没引用 `PetParty.Gameplay`，或文件不在 `Tests/EditMode/` |
+| 测试数还是 45 | 生成物 | `ConfigData.cs` 没生成/没编进来，跑一次 `Rebuild All` |
+| 测试数还是 50 | asmdef | Tests 程序集没引用 `PetParty.Gameplay`，或文件不在 `Tests/EditMode/` |
+| 适配器拿到 0 条 | 6.3 | `ConfigData.IsReady == false`（启动没 `PreloadAsync/Init`）或 CSV 没构建 |
 | 第 3 条挂：Version 不是 2 | 7.2 | `SetPose` 里先 `Version++` 再比较位姿 |
 | 第 5 条挂：只收到 2 次 | 8.2 第 5 条 | `SetPose` 传了相同位姿，被「幂等」逻辑挡掉 |
 | 中文注释乱码 | Unity 导入设置 | 文件存成 UTF-8 无 BOM |
@@ -836,26 +856,29 @@ namespace PetParty.Placement
 ```
 
 ```csharp
-// Gameplay/ConfigFurnitureDefSource.cs
+// GamePlay/ConfigFurnitureDefSource.cs
 using System;
 using System.Collections.Generic;
-using PetParty.Config;
-using PetParty.Config.Generated;
-using PetParty.Core;
+using PetParty.Config.Generated;   // FurnitureRow / ConfigData
+using PetParty.Core;               // Log
 
 namespace PetParty.Placement
 {
-    /// <summary>把生成的 FurnitureRow 映射成 FurnitureDef。坏行 Log.E + 跳过，不抛。</summary>
+    /// <summary>把 ConfigData 里的 FurnitureRow 映射成 FurnitureDef。坏行 Log.E + 跳过，不抛。</summary>
     public sealed class ConfigFurnitureDefSource : IFurnitureDefSource
     {
         readonly Dictionary<int, FurnitureDef> _defs = new Dictionary<int, FurnitureDef>(32);
 
-        public ConfigFurnitureDefSource(ConfigService config)
+        public ConfigFurnitureDefSource()
         {
-            if (config == null) throw new ArgumentNullException(nameof(config));
+            // 启动顺序约定：先 ConfigData.PreloadAsync/Init，再 new 这个适配器
+            if (!ConfigData.IsReady)
+            {
+                Log.E("Placement", "配置未就绪（ConfigData.IsReady=false），家具定义为空；检查启动流程是否调了 PreloadAsync");
+                return;
+            }
 
-            var rows = config.Load<FurnitureRow>(FurnitureRow.TableName);
-            foreach (var row in rows.Values)
+            foreach (var row in ConfigData.Furnitures.Values)
             {
                 if (TryMap(row, out var def, out string reason))
                 {

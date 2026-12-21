@@ -163,6 +163,30 @@ public interface IConfigBinaryRow { void Read(BinaryReader); void Write(BinaryWr
 public interface IConfigTableInfo { string TableName { get; } ulong SchemaHash { get; } }
 ```
 
+### 5.4 ConfigData.cs：直接取数入口
+
+`Rebuild All` 还会生成 `ConfigData.cs`：全部表的静态入口，参考 RUAlive 的 `StaticData`。
+有了它，业务侧不再需要 `Load<T>` + 自己建字典 + 判空，启动一次即可：
+
+```csharp
+// 启动：一次预加载所有表并建好字典
+ConfigData.PreloadAsync(Game.Config, ok => { /* ok=true 后可以进主流程 */ });
+
+// 业务：直接按 id 取
+FurnitureRow row = ConfigData.GetFurniture(1001);   // 不存在返回 null
+// FurnitureRow row = ConfigData.GetFurniture(1001, needException: true); // 不存在直接抛
+foreach (var pair in ConfigData.Furnitures) { /* 整表遍历 */ }
+```
+
+规则：
+
+- 表名 Pascal 化：`furniture` → `Furnitures` / `GetFurniture`；表名结尾已经是 `s` 时不重复加（`statistics` → `Statistics`）；
+- `ConfigData.TableNames` 是全部表名，`PreloadAsync` 内部拿它去预加载；新增表重跑 Rebuild All 自动加进去；
+- `Init(ConfigService)` 同步建字典，任一表失败返回 `false`（`IsReady=false`，其余表仍可用）；
+  `Clear()` 清空（测试/热重载）；
+- 两张表撞名（如 `book` / `books` 都想要 `Books`）导表期直接报错，不靠生成器加下划线兜底；
+- 生成物和 Row/Registry 同一次写出，Build Hook 会检查它是否过期。
+
 ---
 
 ## 6. 二进制格式（RKC1）
@@ -266,15 +290,17 @@ Build Hook 的边界：**不在构建时生成 `.cs`**。构建前脚本已经�
 1. 在 Assets/Config/ 新建 <table>.csv，第一行写 id:int,...；
 2. 菜单 PetParty/Config/Create Table... 也可以生成模板并直接跑 Rebuild All；
 3. 点 PetParty/Config/Rebuild All；
-4. 代码里：
-   var rows = Game.Config.Load<XxxRow>("<table>");          // 必需表，缺失抛异常
-   var row  = rows[1001];
-5. 打包前确认 .bytes 已生成、生成代码已提交；Build Hook 会再验一次。
+4. 启动时一次预加载（生成的 ConfigData 自动包含新表）：
+   ConfigData.PreloadAsync(Game.Config, ok => { /* ok=true 后进主流程 */ });
+5. 业务里直接取：
+   var row = ConfigData.GetXxx(1001);       // 不存在返回 null（needException:true 则抛）
+   var all = ConfigData.Xxxs;               // 整表遍历
+6. 打包前确认 .bytes 已生成、生成代码已提交；Build Hook 会再验一次。
 ```
 
-编辑器里改完 CSV 后调用 `Game.Config.Reload("<table>")` 即可丢弃缓存；如果想验证二进制路径，
-勾 `DemoBootstrap` 的 `ForceBinary` 或设置 `Game.Config.ForceBinary = true`，然后重新
-`Reload`/`PreloadConfig`。
+编辑器里改完 CSV 后调用 `Game.Config.Reload("<table>")` 丢缓存，再 `ConfigData.Init(Game.Config)`
+重建字典（或重新走一遍 `ConfigData.PreloadAsync`）。如果想验证二进制路径，
+勾 `DemoBootstrap` 的 `ForceBinary` 或设置 `Game.Config.ForceBinary = true`，然后同样重建一次。
 
 ---
 
@@ -290,6 +316,7 @@ Build Hook 的边界：**不在构建时生成 `.cs`**。构建前脚本已经�
 | 表和代码同步 | 无版本，靠人工 | schema hash 不一致立即报错 |
 | 错误策略 | 坏行打日志后跳过，可能少数据 | 导表零容忍；运行时坏二进制直接抛 |
 | 编辑器/包内一致 | 都是 CSV，二进制路径未验证 | 同一 Row、同一缓存；`ForceBinary` 提前验证 |
+| 业务取数 | 每张表 `Load<T>` + 自己建字典/判空 | `ConfigData.GetXxx(id)` 直接取，启动一次预加载 |
 | 热重载 | `Reload` 丢缓存 | 相同；编辑器 Source 直接读磁盘，改表更快 |
 | 包体可读性 | CSV 明文 | 二进制 + hash（仍不是加密） |
 | 维护成本 | 每张表一份样板 | 维护生成器（~1 个 Editor 模块 + 3 个 Runtime 类型） |
@@ -319,8 +346,8 @@ Build Hook 的边界：**不在构建时生成 `.cs`**。构建前脚本已经�
 | G7 | 性能/体积 | 1000 行 × 10 列 CSV vs bytes | 小样本：365 B vs 226 B；1000 行基准待补 |
 | G8 | 可重复生成 | 同输入两次输出一致 | **PASS**：`ConfigCodeGenerator` 确定性逻辑 + 测试 |
 
-**验证方式说明**：本机 Unity 批处理因 Sentinel LDK 授权弹窗退出码 110、无日志，
-在授权激活前没有启动 Unity Test Runner。当前证据来自：
+**验证方式说明**：2026-12-10 Unity 批处理已能正常运行，EditMode **55/55 通过**
+（`Logs/editmode-results.xml`，含新增的 `ConfigData` 静态入口 5 条用例）。当前证据来自：
 
 1. 用 Unity 自带 Roslyn 编译器静态编译 `PetParty.Scripts`、`PetParty.Editor`、
    `PetParty.Config.Generated`、`PetParty.Tests.EditMode`，全部 0 error；
@@ -329,8 +356,7 @@ Build Hook 的边界：**不在构建时生成 `.cs`**。构建前脚本已经�
 3. 离线 G2 harness 使用真实 `ConfigService` + 生成 Row + RKC1 二进制，
    对 5 行 × 8 字段逐字段比较，并验证 `ForceBinary` 与 hash 防呆。
 
-授权恢复后需要补跑 Unity EditMode 测试（`ConfigPipelineTests` 等），
-以及 G1/G3/G7 的录屏/基准。
+仍需补：G1/G3/G7 的录屏/基准。
 
 ---
 
@@ -344,7 +370,7 @@ Build Hook 的边界：**不在构建时生成 `.cs`**。构建前脚本已经�
 | `Assets/Scripts/Config/ConfigSources.cs` | `IConfigSource` / Editor / Binary / Delegate 实现 |
 | `Assets/Scripts/Config/TablePaths.cs` | 目录/key 约定 |
 | `Assets/Editor/ConfigCsvSchema.cs` | 表头 `name:type` 解析、类型校验、schema hash、命名清洗 |
-| `Assets/Editor/ConfigCodeGenerator.cs` | 生成 Row + Registry |
+| `Assets/Editor/ConfigCodeGenerator.cs` | 生成 Row + Registry + ConfigData |
 | `Assets/Editor/ConfigBinaryBuilder.cs` | CSV → RKC1（纯函数，离线/CI 可用） |
 | `Assets/Editor/ConfigExporter.cs` | Rebuild/Validate/Build Hook 核心 |
 | `Assets/Editor/ConfigBuildHook.cs` | `IPreprocessBuildWithReport` |
@@ -355,8 +381,9 @@ Build Hook 的边界：**不在构建时生成 `.cs`**。构建前脚本已经�
 | `Assets/Config/furniture.csv` | 示例源表（表头即 schema） |
 | `Assets/Config/Generated/FurnitureRow.cs` | 示例生成行（含 enum） |
 | `Assets/Config/Generated/ConfigTableRegistry.cs` | 示例注册表 |
+| `Assets/Config/Generated/ConfigData.cs` | 示例静态入口：`Furnitures` / `GetFurniture(id)` / `PreloadAsync` |
 | `Assets/Config/Resources/ConfigBin/furniture.bytes` | 示例二进制表 |
-| `Assets/Tests/EditMode/ConfigPipelineTests.cs` | 表头/生成/双模式/hash 测试 |
+| `Assets/Tests/EditMode/ConfigPipelineTests.cs` | 表头/生成/双模式/hash/静态入口测试 |
 
 ---
 
@@ -379,4 +406,6 @@ Build Hook 的边界：**不在构建时生成 `.cs`**。构建前脚本已经�
 > 新方案把 **CSV 表头当 schema**，Rebuild All 生成强类型 Row 和 RKC1 二进制：
 > 编辑器直读 CSV 保证改表即生效，包内读二进制保证启动开销和防篡改；
 > 两条路径共用同一个 `ConfigService` 和 Row，用 `ForceBinary` 在编辑器里提前验证打包路径，
-> 用 schema hash 在运行时报「表/代码/二进制不同步」。代价从「每张表的样板」转成「维护生成器」。
+> 用 schema hash 在运行时报「表/代码/二进制不同步」。业务侧再补一层生成的 `ConfigData`：
+> 启动一次预加载，之后 `ConfigData.GetXxx(id)` 直接取，不用自己 `Load<T>` + 建字典。
+> 代价从「每张表的样板」转成「维护生成器」。

@@ -5,6 +5,7 @@
         "PetParty.Scripts",
         "PetParty.Editor",
         "PetParty.Config.Generated",
+        "PetParty.Gameplay",
         "Reflex"
     ],
     "includePlatforms": [

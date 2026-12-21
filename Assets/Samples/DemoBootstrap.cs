@@ -43,13 +43,14 @@ namespace PetParty.Samples
         {
             /*EnsureCamera();
 
-            // 1) 配置表：编辑器直读 CSV，包内读 ConfigBin/*.bytes；预加载完成后再同步取表。
+            // 1) 配置表：ConfigData 一次预加载全部表并建好字典（参考 RUAlive StaticData）。
+            //    之后业务直接 ConfigData.GetFurniture(id)，不用自己 Load<Row> + 建字典。
             //    换 Addressables provider 时，配置表和 prefab 走同一条路径，这里一行都不用改。
-            Game.PreloadConfig(new[] { "furniture" }, OnConfigReady);*/
+            ConfigData.PreloadAsync(Game.Config, OnConfigReady);*/
 
-            var probe = FrameProbe.Attach();
+            /*var probe = FrameProbe.Attach();
             probe.RegisterCounter("res", () => Game.Res.ActiveCount);
-            probe.RegisterCounter("ui",  () => Game.UI.OpenCount); 
+            probe.RegisterCounter("ui",  () => Game.UI.OpenCount); */
             
             Application.targetFrameRate = 60;  // 固定60帧
             QualitySettings.vSyncCount = 0;   // 让 targetFrameRate 生效
@@ -58,8 +59,8 @@ namespace PetParty.Samples
         /// <summary>配置表就绪后的启动流程。</summary>
         void OnConfigReady(bool preloadOk)
         {
-            // 1) 配置表：表必需，用 Load 会在缺失时抛异常；Demo 选择降级，只报错不中断
-            if (!Game.Config.TryLoad("furniture", out IReadOnlyDictionary<int, FurnitureRow> furniture))
+            // 1) 配置表：ConfigData 已经建好所有表的字典，这里只检查结果 + 直接按 id 取。
+            if (!preloadOk || !ConfigData.IsReady)
             {
                 Log.E("Demo", preloadOk
                     ? $"配置表解析失败（mode={Game.Config.Mode}）：检查表头类型/列数（菜单 PetParty/Config/Validate）"
@@ -68,8 +69,8 @@ namespace PetParty.Samples
                 return;
             }
 
-            Log.I("Demo", $"配置表加载完成（mode={Game.Config.Mode}）：{furniture.Count} 行");
-            foreach (var kv in furniture)
+            Log.I("Demo", $"配置表加载完成（mode={Game.Config.Mode}）：{ConfigData.Furnitures.Count} 行");
+            foreach (var kv in ConfigData.Furnitures)
                 Log.I("Demo", $"  id={kv.Key} name={kv.Value.Name} place={kv.Value.Placement} kind={kv.Value.Kind} rotate={kv.Value.CanRotate}");
 
             // 2) 事件绑定（owner 传 this，退出时一把清）

@@ -35,6 +35,9 @@ namespace PetParty.Config
         public static string CsvPath(string table) => ConfigRoot + "/" + table + ".csv";
         public static string GeneratedRowPath(string table) => GeneratedRoot + "/" + PascalStem(table) + "Row.cs";
         public static string GeneratedRegistryPath => GeneratedRoot + "/ConfigTableRegistry.cs";
+
+        /// <summary>全部表的静态入口（一次预加载 + GetXxx(id)），参考 RUAlive 的 StaticData。</summary>
+        public static string GeneratedDataPath => GeneratedRoot + "/ConfigData.cs";
         public static string GeneratedAsmdefPath => GeneratedRoot + "/PetParty.Config.Generated.asmdef";
         public static string BinaryAssetPath(string table) => BinaryRoot + "/" + table + ".bytes";
 

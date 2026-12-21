@@ -27,6 +27,13 @@ namespace PetParty.Tests
             return ConfigCsvParser.Parse("furniture", csv, "test.csv", errors);
         }
 
+        [TearDown]
+        public void TearDown()
+        {
+            // ConfigData 是进程级静态入口，测试之间必须清掉，否则后一个用例会看到前一个的数据。
+            ConfigData.Clear();
+        }
+
         [Test]
         public void HeaderSchema_SupportsArbitraryColumnsAndOrder()
         {
@@ -126,6 +133,76 @@ namespace PetParty.Tests
             StringAssert.Contains("public int Id { get; private set; }", code);
             StringAssert.Contains("public string TableName_", code);
             StringAssert.Contains("public string Parse_", code);
+        }
+
+        [Test]
+        public void CodeGenerator_GeneratesStaticDataHub()
+        {
+            var table = ParseOrFail(FurnitureCsv, out var errors);
+            Assert.IsEmpty(errors);
+
+            string hub = ConfigCodeGenerator.GenerateDataHub(new[] { table });
+
+            StringAssert.Contains("public static partial class ConfigData", hub);
+            StringAssert.Contains("public static IReadOnlyDictionary<int, FurnitureRow> Furnitures", hub);
+            StringAssert.Contains("public static FurnitureRow GetFurniture(int id", hub);
+            StringAssert.Contains("public static void PreloadAsync(ConfigService config", hub);
+            StringAssert.Contains("\"furniture\",", hub);
+            Assert.AreEqual(hub, ConfigCodeGenerator.GenerateDataHub(new[] { table }), "同一输入生成两次必须字节一致");
+        }
+
+        [Test]
+        public void DataHub_LoadsRealTable_AndFindsById()
+        {
+            byte[] csv = File.ReadAllBytes(TablePaths.ToAbsolute(TablePaths.CsvPath("furniture")));
+            var service = new ConfigService(new DelegateConfigSource(_ => csv));
+
+            Assert.IsTrue(ConfigData.Init(service), "Init 应加载全部表");
+            Assert.IsTrue(ConfigData.IsReady);
+            Assert.AreEqual(5, ConfigData.Furnitures.Count);
+            Assert.AreEqual("wardrobe", ConfigData.GetFurniture(1001).Name);
+            Assert.AreEqual(FurnitureKind.Sanitary, ConfigData.GetFurniture(1004).Kind);
+
+            Assert.IsNull(ConfigData.GetFurniture(9999), "不存在的 id 默认返回 null");
+            var e = Assert.Throws<ConfigDataException>(() => ConfigData.GetFurniture(9999, needException: true));
+            StringAssert.Contains("furniture", e.Message);
+        }
+
+        [Test]
+        public void DataHub_PreloadAsync_LoadsAllTables()
+        {
+            byte[] csv = File.ReadAllBytes(TablePaths.ToAbsolute(TablePaths.CsvPath("furniture")));
+            var service = new ConfigService(new DelegateConfigSource(_ => csv));
+
+            bool? result = null;
+            ConfigData.PreloadAsync(service, ok => result = ok);
+
+            Assert.AreEqual(true, result, "DelegateConfigSource 是同步的，回调应立即拿到 true");
+            Assert.IsTrue(ConfigData.IsReady);
+            Assert.IsNotNull(ConfigData.GetFurniture(1001));
+        }
+
+        [Test]
+        public void DataHub_MissingTable_ReportsNotReady()
+        {
+            var service = new ConfigService(new DelegateConfigSource(_ => null));
+
+            Assert.IsFalse(ConfigData.Init(service));
+            Assert.IsFalse(ConfigData.IsReady);
+            Assert.IsNull(ConfigData.GetFurniture(1));
+        }
+
+        [Test]
+        public void GeneratedDataHub_IsInSyncWithCsv()
+        {
+            string csvPath = TablePaths.ToAbsolute(TablePaths.CsvPath("furniture"));
+            var table = ConfigCsvParser.Parse("furniture", File.ReadAllText(csvPath), TablePaths.CsvPath("furniture"), new List<string>());
+            string expected = ConfigCodeGenerator.GenerateDataHub(new[] { table });
+
+            string path = TablePaths.ToAbsolute(TablePaths.GeneratedDataPath);
+            Assert.IsTrue(File.Exists(path), "缺少 ConfigData.cs，请执行 PetParty/Config/Rebuild All");
+            Assert.AreEqual(expected.Replace("\r\n", "\n"), File.ReadAllText(path).Replace("\r\n", "\n"),
+                "生成物过期，请执行 PetParty/Config/Rebuild All");
         }
 
         [Test]

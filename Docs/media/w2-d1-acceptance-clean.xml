@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="56" result="Passed" total="56" passed="56" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-10 07:56:07Z" end-time="2026-12-10 07:56:08Z" duration="0.229304">
+  <test-suite type="TestSuite" id="1072" name="PetParty" fullname="PetParty" runstate="Runnable" testcasecount="56" result="Passed" start-time="2026-12-10 07:56:07Z" end-time="2026-12-10 07:56:08Z" duration="0.229304" total="56" passed="56" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties />
+    <test-suite type="Assembly" id="1137" name="PetParty.Tests.EditMode.dll" fullname="D:/PetParty/_acceptance_20261210-1555/Library/ScriptAssemblies/PetParty.Tests.EditMode.dll" runstate="Runnable" testcasecount="56" result="Passed" start-time="2026-12-10 07:56:07Z" end-time="2026-12-10 07:56:08Z" duration="0.209548" total="56" passed="56" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="25184" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+      </properties>
+      <test-suite type="TestSuite" id="1138" name="PetParty" fullname="PetParty" runstate="Runnable" testcasecount="56" result="Passed" start-time="2026-12-10 07:56:07Z" end-time="2026-12-10 07:56:08Z" duration="0.208465" total="56" passed="56" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1139" name="Tests" fullname="PetParty.Tests" runstate="Runnable" testcasecount="56" result="Passed" start-time="2026-12-10 07:56:07Z" end-time="2026-12-10 07:56:08Z" duration="0.204348" total="56" passed="56" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestFixture" id="1073" name="ConfigPipelineTests" fullname="PetParty.Tests.ConfigPipelineTests" classname="PetParty.Tests.ConfigPipelineTests" runstate="Runnable" testcasecount="18" result="Passed" start-time="2026-12-10 07:56:07Z" end-time="2026-12-10 07:56:07Z" duration="0.080489" total="18" passed="18" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1090" name="BinaryHashMismatch_ThrowsInsteadOfReadingGarbage" fullname="PetParty.Tests.ConfigPipelineTests.BinaryHashMismatch_ThrowsInsteadOfReadingGarbage" methodname="BinaryHashMismatch_ThrowsInsteadOfReadingGarbage" classname="PetParty.Tests.ConfigPipelineTests" runstate="Runnable" seed="1368965530" result="Passed" start-time="2026-12-10 07:56:07Z" end-time="2026-12-10 07:56:07Z" duration="0.014505" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1087" name="BinaryHeader_HashMatchesGeneratedRow" fullname="PetParty.Tests.ConfigPipelineTests.BinaryHeader_HashMatchesGeneratedRow" methodname="BinaryHeader_HashMatchesGeneratedRow" classname="PetParty.Tests.ConfigPipelineTests" runstate="Runnable" seed="1410457914" result="Passed" start-time="2026-12-10 07:56:07Z" end-time="2026-12-10 07:56:07Z" duration="0.006694" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1082" name="CodeGenerator_GeneratesStaticDataHub" fullname="PetParty.Tests.ConfigPipelineTests.CodeGenerator_GeneratesStaticDataHub" methodname="CodeGenerator_GeneratesStaticDataHub" classname="PetParty.Tests.ConfigPipelineTests" runstate="Runnable" seed="412997689" result="Passed" start-time="2026-12-10 07:56:07Z" end-time="2026-12-10 07:56:07Z" duration="0.011896" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1079" name="CodeGenerator_IsDeterministic_AndContainsTypedMembers" fullname="PetParty.Tests.ConfigPipelineTests.CodeGenerator_IsDeterministic_AndContainsTypedMembers" methodname="CodeGenerator_IsDeterministic_AndContainsTypedMembers" classname="PetParty.Tests.ConfigPipelineTests" runstate="Runnable" seed="1418574387" result="Passed" start-time="2026-12-10 07:56:07Z" end-time="2026-12-10 07:56:07Z" duration="0.001882" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1081" name="CodeGenerator_NormalizesIdCase_AndReservedMemberNames" fullname="PetParty.Tests.ConfigPipelineTests.CodeGenerator_NormalizesIdCase_AndReservedMemberNames" methodname="CodeGenerator_NormalizesIdCase_AndReservedMemberNames" classname="PetParty.Tests.ConfigPipelineTests" runstate="Runnable" seed="860149554" result="Passed" start-time="2026-12-10 07:56:07Z" end-time="2026-12-10 07:56:07Z" duration="0.000418" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1080" name="CodeGenerator_SanitizesOddColumnNames" fullname="PetParty.Tests.ConfigPipelineTests.CodeGenerator_SanitizesOddColumnNames" methodname="CodeGenerator_SanitizesOddColumnNames" classname="PetParty.Tests.ConfigPipelineTests" runstate="Runnable" seed="1467121594" result="Passed" start-time="2026-12-10 07:56:07Z" end-time="2026-12-10 07:56:07Z" duration="0.000295" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1083" name="DataHub_LoadsRealTable_AndFindsById" fullname="PetParty.Tests.ConfigPipelineTests.DataHub_LoadsRealTable_AndFindsById" methodname="DataHub_LoadsRealTable_AndFindsById" classname="PetParty.Tests.ConfigPipelineTests" runstate="Runnable" seed="684412906" result="Passed" start-time="2026-12-10 07:56:07Z" end-time="2026-12-10 07:56:07Z" duration="0.006411" asserts="0">
+              <properties />
+              <output><![CDATA[[Config] 加载 furniture（csv）：5 行
+]]></output>
+            </test-case>
+            <test-case id="1085" name="DataHub_MissingTable_ReportsNotReady" fullname="PetParty.Tests.ConfigPipelineTests.DataHub_MissingTable_ReportsNotReady" methodname="DataHub_MissingTable_ReportsNotReady" classname="PetParty.Tests.ConfigPipelineTests" runstate="Runnable" seed="345233564" result="Passed" start-time="2026-12-10 07:56:07Z" end-time="2026-12-10 07:56:07Z" duration="0.000879" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1084" name="DataHub_PreloadAsync_LoadsAllTables" fullname="PetParty.Tests.ConfigPipelineTests.DataHub_PreloadAsync_LoadsAllTables" methodname="DataHub_PreloadAsync_LoadsAllTables" classname="PetParty.Tests.ConfigPipelineTests" runstate="Runnable" seed="315132675" result="Passed" start-time="2026-12-10 07:56:07Z" end-time="2026-12-10 07:56:07Z" duration="0.004926" asserts="0">
+              <properties />
+              <output><![CDATA[[Config] 加载 furniture（csv）：5 行
+]]></output>
+            </test-case>
+            <test-case id="1089" name="ForceBinary_UsesBinarySource_WhenEnabled" fullname="PetParty.Tests.ConfigPipelineTests.ForceBinary_UsesBinarySource_WhenEnabled" methodname="ForceBinary_UsesBinarySource_WhenEnabled" classname="PetParty.Tests.ConfigPipelineTests" runstate="Runnable" seed="744211931" result="Passed" start-time="2026-12-10 07:56:07Z" end-time="2026-12-10 07:56:07Z" duration="0.001915" asserts="0">
+              <properties />
+              <output><![CDATA[[Config] 加载 furniture（binary）：5 行
+]]></output>
+            </test-case>
+            <test-case id="1088" name="G2_TextAndBinary_AreFieldEqual" fullname="PetParty.Tests.ConfigPipelineTests.G2_TextAndBinary_AreFieldEqual" methodname="G2_TextAndBinary_AreFieldEqual" classname="PetParty.Tests.ConfigPipelineTests" runstate="Runnable" seed="873280658" result="Passed" start-time="2026-12-10 07:56:07Z" end-time="2026-12-10 07:56:07Z" duration="0.002896" asserts="0">
+              <properties />
+              <output><![CDATA[[Config] 加载 furniture（csv）：5 行
+[Config] 加载 furniture（binary）：5 行
+]]></output>
+            </test-case>
+            <test-case id="1086" name="GeneratedDataHub_IsInSyncWithCsv" fullname="PetParty.Tests.ConfigPipelineTests.GeneratedDataHub_IsInSyncWithCsv" methodname="GeneratedDataHub_IsInSyncWithCsv" classname="PetParty.Tests.ConfigPipelineTests" runstate="Runnable" seed="472517270" result="Passed" start-time="2026-12-10 07:56:07Z" end-time="2026-12-10 07:56:07Z" duration="0.001320" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1078" name="HeaderSchema_CommentAndBlankLines_AreSkipped" fullname="PetParty.Tests.ConfigPipelineTests.HeaderSchema_CommentAndBlankLines_AreSkipped" methodname="HeaderSchema_CommentAndBlankLines_AreSkipped" classname="PetParty.Tests.ConfigPipelineTests" runstate="Runnable" seed="1054156951" result="Passed" start-time="2026-12-10 07:56:07Z" end-time="2026-12-10 07:56:07Z" duration="0.001180" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1077" name="HeaderSchema_DuplicateId_IsRejected" fullname="PetParty.Tests.ConfigPipelineTests.HeaderSchema_DuplicateId_IsRejected" methodname="HeaderSchema_DuplicateId_IsRejected" classname="PetParty.Tests.ConfigPipelineTests" runstate="Runnable" seed="303132144" result="Passed" start-time="2026-12-10 07:56:07Z" end-time="2026-12-10 07:56:07Z" duration="0.000768" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1076" name="HeaderSchema_RequiresIntId" fullname="PetParty.Tests.ConfigPipelineTests.HeaderSchema_RequiresIntId" methodname="HeaderSchema_RequiresIntId" classname="PetParty.Tests.ConfigPipelineTests" runstate="Runnable" seed="25057634" result="Passed" start-time="2026-12-10 07:56:07Z" end-time="2026-12-10 07:56:07Z" duration="0.000517" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1074" name="HeaderSchema_SupportsArbitraryColumnsAndOrder" fullname="PetParty.Tests.ConfigPipelineTests.HeaderSchema_SupportsArbitraryColumnsAndOrder" methodname="HeaderSchema_SupportsArbitraryColumnsAndOrder" classname="PetParty.Tests.ConfigPipelineTests" runstate="Runnable" seed="1754671733" result="Passed" start-time="2026-12-10 07:56:07Z" end-time="2026-12-10 07:56:07Z" duration="0.001007" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1075" name="HeaderSchema_UnknownType_PointsAtColumn" fullname="PetParty.Tests.ConfigPipelineTests.HeaderSchema_UnknownType_PointsAtColumn" methodname="HeaderSchema_UnknownType_PointsAtColumn" classname="PetParty.Tests.ConfigPipelineTests" runstate="Runnable" seed="1369688680" result="Passed" start-time="2026-12-10 07:56:07Z" end-time="2026-12-10 07:56:07Z" duration="0.000794" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1091" name="TextMode_LoadsGeneratedRow_FromSchemaHeader" fullname="PetParty.Tests.ConfigPipelineTests.TextMode_LoadsGeneratedRow_FromSchemaHeader" methodname="TextMode_LoadsGeneratedRow_FromSchemaHeader" classname="PetParty.Tests.ConfigPipelineTests" runstate="Runnable" seed="1597171730" result="Passed" start-time="2026-12-10 07:56:07Z" end-time="2026-12-10 07:56:07Z" duration="0.003964" asserts="0">
+              <properties />
+              <output><![CDATA[[Config] 加载 furniture（csv）：1 行
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1092" name="ConfigServiceTests" fullname="PetParty.Tests.ConfigServiceTests" classname="PetParty.Tests.ConfigServiceTests" runstate="Runnable" testcasecount="10" result="Passed" start-time="2026-12-10 07:56:07Z" end-time="2026-12-10 07:56:07Z" duration="0.010554" total="10" passed="10" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1099" name="Load_DuplicateId_KeepsFirst" fullname="PetParty.Tests.ConfigServiceTests.Load_DuplicateId_KeepsFirst" methodname="Load_DuplicateId_KeepsFirst" classname="PetParty.Tests.ConfigServiceTests" runstate="Runnable" seed="1616259226" result="Passed" start-time="2026-12-10 07:56:07Z" end-time="2026-12-10 07:56:07Z" duration="0.003025" asserts="0">
+              <properties />
+              <output><![CDATA[[Config] t 出现重复 Id=1，后者被忽略
+[Config] 加载 t（csv）：1 行
+]]></output>
+            </test-case>
+            <test-case id="1097" name="Load_MissingText_DoesNotPoisonCache" fullname="PetParty.Tests.ConfigServiceTests.Load_MissingText_DoesNotPoisonCache" methodname="Load_MissingText_DoesNotPoisonCache" classname="PetParty.Tests.ConfigServiceTests" runstate="Runnable" seed="121035286" result="Passed" start-time="2026-12-10 07:56:07Z" end-time="2026-12-10 07:56:07Z" duration="0.000877" asserts="0">
+              <properties />
+              <output><![CDATA[[Config] 加载 furniture（csv）：2 行
+]]></output>
+            </test-case>
+            <test-case id="1096" name="Load_MissingText_Throws" fullname="PetParty.Tests.ConfigServiceTests.Load_MissingText_Throws" methodname="Load_MissingText_Throws" classname="PetParty.Tests.ConfigServiceTests" runstate="Runnable" seed="1547595015" result="Passed" start-time="2026-12-10 07:56:07Z" end-time="2026-12-10 07:56:07Z" duration="0.000491" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1093" name="Load_ParsesRows" fullname="PetParty.Tests.ConfigServiceTests.Load_ParsesRows" methodname="Load_ParsesRows" classname="PetParty.Tests.ConfigServiceTests" runstate="Runnable" seed="306634078" result="Passed" start-time="2026-12-10 07:56:07Z" end-time="2026-12-10 07:56:07Z" duration="0.000695" asserts="0">
+              <properties />
+              <output><![CDATA[[Config] 加载 furniture（csv）：2 行
+]]></output>
+            </test-case>
+            <test-case id="1095" name="Load_ReadsKeyWithConfigPrefix" fullname="PetParty.Tests.ConfigServiceTests.Load_ReadsKeyWithConfigPrefix" methodname="Load_ReadsKeyWithConfigPrefix" classname="PetParty.Tests.ConfigServiceTests" runstate="Runnable" seed="900240274" result="Passed" start-time="2026-12-10 07:56:07Z" end-time="2026-12-10 07:56:07Z" duration="0.000564" asserts="0">
+              <properties />
+              <output><![CDATA[[Config] 加载 furniture（csv）：2 行
+]]></output>
+            </test-case>
+            <test-case id="1102" name="Load_SameTableWithDifferentRowType_Throws" fullname="PetParty.Tests.ConfigServiceTests.Load_SameTableWithDifferentRowType_Throws" methodname="Load_SameTableWithDifferentRowType_Throws" classname="PetParty.Tests.ConfigServiceTests" runstate="Runnable" seed="875042922" result="Passed" start-time="2026-12-10 07:56:07Z" end-time="2026-12-10 07:56:07Z" duration="0.000663" asserts="0">
+              <properties />
+              <output><![CDATA[[Config] 加载 furniture（csv）：2 行
+]]></output>
+            </test-case>
+            <test-case id="1094" name="Load_SecondCall_HitsCache" fullname="PetParty.Tests.ConfigServiceTests.Load_SecondCall_HitsCache" methodname="Load_SecondCall_HitsCache" classname="PetParty.Tests.ConfigServiceTests" runstate="Runnable" seed="368802890" result="Passed" start-time="2026-12-10 07:56:07Z" end-time="2026-12-10 07:56:07Z" duration="0.000565" asserts="0">
+              <properties />
+              <output><![CDATA[[Config] 加载 furniture（csv）：2 行
+]]></output>
+            </test-case>
+            <test-case id="1100" name="Load_SkipsBlankLine" fullname="PetParty.Tests.ConfigServiceTests.Load_SkipsBlankLine" methodname="Load_SkipsBlankLine" classname="PetParty.Tests.ConfigServiceTests" runstate="Runnable" seed="1546464442" result="Passed" start-time="2026-12-10 07:56:07Z" end-time="2026-12-10 07:56:07Z" duration="0.000562" asserts="0">
+              <properties />
+              <output><![CDATA[[Config] 加载 t（csv）：1 行
+]]></output>
+            </test-case>
+            <test-case id="1101" name="Reload_DropsCache_SoNextLoadRefetches" fullname="PetParty.Tests.ConfigServiceTests.Reload_DropsCache_SoNextLoadRefetches" methodname="Reload_DropsCache_SoNextLoadRefetches" classname="PetParty.Tests.ConfigServiceTests" runstate="Runnable" seed="1228381304" result="Passed" start-time="2026-12-10 07:56:07Z" end-time="2026-12-10 07:56:07Z" duration="0.001209" asserts="0">
+              <properties />
+              <output><![CDATA[[Config] 加载 furniture（csv）：2 行
+[Config] 加载 furniture（csv）：2 行
+]]></output>
+            </test-case>
+            <test-case id="1098" name="TryLoad_MissingText_ReturnsFalseAndNull" fullname="PetParty.Tests.ConfigServiceTests.TryLoad_MissingText_ReturnsFalseAndNull" methodname="TryLoad_MissingText_ReturnsFalseAndNull" classname="PetParty.Tests.ConfigServiceTests" runstate="Runnable" seed="358169016" result="Passed" start-time="2026-12-10 07:56:07Z" end-time="2026-12-10 07:56:07Z" duration="0.000311" asserts="0">
+              <properties />
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1103" name="ConfigThroughResLoaderTests" fullname="PetParty.Tests.ConfigThroughResLoaderTests" classname="PetParty.Tests.ConfigThroughResLoaderTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-10 07:56:07Z" end-time="2026-12-10 07:56:07Z" duration="0.005662" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1105" name="MissingAsset_TryLoadFails_AndLoadThrows" fullname="PetParty.Tests.ConfigThroughResLoaderTests.MissingAsset_TryLoadFails_AndLoadThrows" methodname="MissingAsset_TryLoadFails_AndLoadThrows" classname="PetParty.Tests.ConfigThroughResLoaderTests" runstate="Runnable" seed="568290855" result="Passed" start-time="2026-12-10 07:56:07Z" end-time="2026-12-10 07:56:07Z" duration="0.001293" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1104" name="PreloadOnce_ThenReadSynchronously" fullname="PetParty.Tests.ConfigThroughResLoaderTests.PreloadOnce_ThenReadSynchronously" methodname="PreloadOnce_ThenReadSynchronously" classname="PetParty.Tests.ConfigThroughResLoaderTests" runstate="Runnable" seed="1063132985" result="Passed" start-time="2026-12-10 07:56:07Z" end-time="2026-12-10 07:56:07Z" duration="0.003514" asserts="0">
+              <properties />
+              <output><![CDATA[[Config] 加载 furniture（csv）：1 行
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1131" name="CsvTests" fullname="PetParty.Tests.CsvTests" classname="PetParty.Tests.CsvTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-10 07:56:07Z" end-time="2026-12-10 07:56:07Z" duration="0.002014" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1135" name="Parse_CrLf_And_EmptyLines" fullname="PetParty.Tests.CsvTests.Parse_CrLf_And_EmptyLines" methodname="Parse_CrLf_And_EmptyLines" classname="PetParty.Tests.CsvTests" runstate="Runnable" seed="1849521964" result="Passed" start-time="2026-12-10 07:56:07Z" end-time="2026-12-10 07:56:07Z" duration="0.000345" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1134" name="Parse_EscapedQuote" fullname="PetParty.Tests.CsvTests.Parse_EscapedQuote" methodname="Parse_EscapedQuote" classname="PetParty.Tests.CsvTests" runstate="Runnable" seed="1628791989" result="Passed" start-time="2026-12-10 07:56:07Z" end-time="2026-12-10 07:56:07Z" duration="0.000172" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1136" name="Parse_IgnoresBomInHeader" fullname="PetParty.Tests.CsvTests.Parse_IgnoresBomInHeader" methodname="Parse_IgnoresBomInHeader" classname="PetParty.Tests.CsvTests" runstate="Runnable" seed="1401899680" result="Passed" start-time="2026-12-10 07:56:07Z" end-time="2026-12-10 07:56:07Z" duration="0.000144" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1133" name="Parse_QuotedCell_KeepsComma" fullname="PetParty.Tests.CsvTests.Parse_QuotedCell_KeepsComma" methodname="Parse_QuotedCell_KeepsComma" classname="PetParty.Tests.CsvTests" runstate="Runnable" seed="203485727" result="Passed" start-time="2026-12-10 07:56:07Z" end-time="2026-12-10 07:56:07Z" duration="0.000160" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1132" name="Parse_SimpleRows" fullname="PetParty.Tests.CsvTests.Parse_SimpleRows" methodname="Parse_SimpleRows" classname="PetParty.Tests.CsvTests" runstate="Runnable" seed="753883869" result="Passed" start-time="2026-12-10 07:56:07Z" end-time="2026-12-10 07:56:07Z" duration="0.000150" asserts="0">
+              <properties />
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1106" name="EventBusTests" fullname="PetParty.Tests.EventBusTests" classname="PetParty.Tests.EventBusTests" runstate="Runnable" testcasecount="8" result="Passed" start-time="2026-12-10 07:56:07Z" end-time="2026-12-10 07:56:07Z" duration="0.017747" total="8" passed="8" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1108" name="Bind_ThenDispatch_ReceivesPayload" fullname="PetParty.Tests.EventBusTests.Bind_ThenDispatch_ReceivesPayload" methodname="Bind_ThenDispatch_ReceivesPayload" classname="PetParty.Tests.EventBusTests" runstate="Runnable" seed="934749546" result="Passed" start-time="2026-12-10 07:56:07Z" end-time="2026-12-10 07:56:07Z" duration="0.002747" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1111" name="BindDuringDispatch_IsNotCalledInSameDispatch" fullname="PetParty.Tests.EventBusTests.BindDuringDispatch_IsNotCalledInSameDispatch" methodname="BindDuringDispatch_IsNotCalledInSameDispatch" classname="PetParty.Tests.EventBusTests" runstate="Runnable" seed="353306071" result="Passed" start-time="2026-12-10 07:56:07Z" end-time="2026-12-10 07:56:07Z" duration="0.000685" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1107" name="Dispatch_WithoutBinding_DoesNotThrow" fullname="PetParty.Tests.EventBusTests.Dispatch_WithoutBinding_DoesNotThrow" methodname="Dispatch_WithoutBinding_DoesNotThrow" classname="PetParty.Tests.EventBusTests" runstate="Runnable" seed="1470129773" result="Passed" start-time="2026-12-10 07:56:07Z" end-time="2026-12-10 07:56:07Z" duration="0.000835" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1109" name="Dispose_StopsReceiving" fullname="PetParty.Tests.EventBusTests.Dispose_StopsReceiving" methodname="Dispose_StopsReceiving" classname="PetParty.Tests.EventBusTests" runstate="Runnable" seed="1162891515" result="Passed" start-time="2026-12-10 07:56:07Z" end-time="2026-12-10 07:56:07Z" duration="0.000413" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1112" name="DisposeDuringDispatch_IsSafe" fullname="PetParty.Tests.EventBusTests.DisposeDuringDispatch_IsSafe" methodname="DisposeDuringDispatch_IsSafe" classname="PetParty.Tests.EventBusTests" runstate="Runnable" seed="1914122895" result="Passed" start-time="2026-12-10 07:56:07Z" end-time="2026-12-10 07:56:07Z" duration="0.000383" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1113" name="HandlerException_IsIsolated" fullname="PetParty.Tests.EventBusTests.HandlerException_IsIsolated" methodname="HandlerException_IsIsolated" classname="PetParty.Tests.EventBusTests" runstate="Runnable" seed="2131219662" result="Passed" start-time="2026-12-10 07:56:07Z" end-time="2026-12-10 07:56:07Z" duration="0.006361" asserts="0">
+              <properties />
+              <output><![CDATA[[EventBus] 绑定者处理 Ping 抛异常（已隔离）：
+System.Exception: boom
+  at PetParty.Tests.EventBusTests+<>c.<HandlerException_IsIsolated>b__8_0 (PetParty.Tests.EventBusTests+Ping _) [0x00000] in D:\PetParty\_acceptance_20261210-1555\Assets\Tests\EditMode\EventBusTests.cs:113 
+  at PetParty.Events.EventBus.Dispatch[T] (T evt) [0x00073] in D:\PetParty\_acceptance_20261210-1555\Assets\Scripts\Events\EventBus.cs:160 
+]]></output>
+            </test-case>
+            <test-case id="1110" name="HigherPriority_RunsFirst" fullname="PetParty.Tests.EventBusTests.HigherPriority_RunsFirst" methodname="HigherPriority_RunsFirst" classname="PetParty.Tests.EventBusTests" runstate="Runnable" seed="1820246445" result="Passed" start-time="2026-12-10 07:56:07Z" end-time="2026-12-10 07:56:07Z" duration="0.001016" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1114" name="UnbindOwner_RemovesAllBindings" fullname="PetParty.Tests.EventBusTests.UnbindOwner_RemovesAllBindings" methodname="UnbindOwner_RemovesAllBindings" classname="PetParty.Tests.EventBusTests" runstate="Runnable" seed="1750456804" result="Passed" start-time="2026-12-10 07:56:07Z" end-time="2026-12-10 07:56:07Z" duration="0.001515" asserts="0">
+              <properties />
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1115" name="GameCompositionTests" fullname="PetParty.Tests.GameCompositionTests" classname="PetParty.Tests.GameCompositionTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-10 07:56:07Z" end-time="2026-12-10 07:56:08Z" duration="0.070298" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1116" name="Init_BuildsTheWholeServiceGraph" fullname="PetParty.Tests.GameCompositionTests.Init_BuildsTheWholeServiceGraph" methodname="Init_BuildsTheWholeServiceGraph" classname="PetParty.Tests.GameCompositionTests" runstate="Runnable" seed="1128773243" result="Passed" start-time="2026-12-10 07:56:07Z" end-time="2026-12-10 07:56:08Z" duration="0.064538" asserts="0">
+              <properties />
+              <output><![CDATA[[Game] 初始化完成
+Reflex LogLevel set to Info
+Container PetParty disposed
+[Game] 已关闭
+]]></output>
+            </test-case>
+            <test-case id="1117" name="Init_KeepsExternalProviderAndUiFactory" fullname="PetParty.Tests.GameCompositionTests.Init_KeepsExternalProviderAndUiFactory" methodname="Init_KeepsExternalProviderAndUiFactory" classname="PetParty.Tests.GameCompositionTests" runstate="Runnable" seed="1290191908" result="Passed" start-time="2026-12-10 07:56:08Z" end-time="2026-12-10 07:56:08Z" duration="0.001748" asserts="0">
+              <properties />
+              <output><![CDATA[[Game] 初始化完成
+Container PetParty disposed
+[Game] 已关闭
+]]></output>
+            </test-case>
+            <test-case id="1118" name="Shutdown_ClearsFacade_AndContainerCanBeRebuilt" fullname="PetParty.Tests.GameCompositionTests.Shutdown_ClearsFacade_AndContainerCanBeRebuilt" methodname="Shutdown_ClearsFacade_AndContainerCanBeRebuilt" classname="PetParty.Tests.GameCompositionTests" runstate="Runnable" seed="1969877233" result="Passed" start-time="2026-12-10 07:56:08Z" end-time="2026-12-10 07:56:08Z" duration="0.002861" asserts="0">
+              <properties />
+              <output><![CDATA[[Game] 初始化完成
+Container PetParty disposed
+[Game] 已关闭
+[Game] 初始化完成
+Container PetParty disposed
+[Game] 已关闭
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1119" name="RoomModelTests" fullname="PetParty.Tests.RoomModelTests" classname="PetParty.Tests.RoomModelTests" runstate="Runnable" testcasecount="6" result="Passed" start-time="2026-12-10 07:56:08Z" end-time="2026-12-10 07:56:08Z" duration="0.008784" total="6" passed="6" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1120" name="Add_100Records_CountIs100" fullname="PetParty.Tests.RoomModelTests.Add_100Records_CountIs100" methodname="Add_100Records_CountIs100" classname="PetParty.Tests.RoomModelTests" runstate="Runnable" seed="1564099410" result="Passed" start-time="2026-12-10 07:56:08Z" end-time="2026-12-10 07:56:08Z" duration="0.003354" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1121" name="Add_DuplicateId_Throws" fullname="PetParty.Tests.RoomModelTests.Add_DuplicateId_Throws" methodname="Add_DuplicateId_Throws" classname="PetParty.Tests.RoomModelTests" runstate="Runnable" seed="1623656841" result="Passed" start-time="2026-12-10 07:56:08Z" end-time="2026-12-10 07:56:08Z" duration="0.000711" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1124" name="Changed_FiresOnce_ForEachOperation" fullname="PetParty.Tests.RoomModelTests.Changed_FiresOnce_ForEachOperation" methodname="Changed_FiresOnce_ForEachOperation" classname="PetParty.Tests.RoomModelTests" runstate="Runnable" seed="636494795" result="Passed" start-time="2026-12-10 07:56:08Z" end-time="2026-12-10 07:56:08Z" duration="0.002337" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1123" name="Remove_ThenTryGet_ReturnsFalse" fullname="PetParty.Tests.RoomModelTests.Remove_ThenTryGet_ReturnsFalse" methodname="Remove_ThenTryGet_ReturnsFalse" classname="PetParty.Tests.RoomModelTests" runstate="Runnable" seed="138100876" result="Passed" start-time="2026-12-10 07:56:08Z" end-time="2026-12-10 07:56:08Z" duration="0.000450" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1125" name="SetPose_InvalidPose_Rejected" fullname="PetParty.Tests.RoomModelTests.SetPose_InvalidPose_Rejected" methodname="SetPose_InvalidPose_Rejected" classname="PetParty.Tests.RoomModelTests" runstate="Runnable" seed="1201145864" result="Passed" start-time="2026-12-10 07:56:08Z" end-time="2026-12-10 07:56:08Z" duration="0.000341" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1122" name="SetPose_RaisesChangedAndBumpsVersion" fullname="PetParty.Tests.RoomModelTests.SetPose_RaisesChangedAndBumpsVersion" methodname="SetPose_RaisesChangedAndBumpsVersion" classname="PetParty.Tests.RoomModelTests" runstate="Runnable" seed="715970556" result="Passed" start-time="2026-12-10 07:56:08Z" end-time="2026-12-10 07:56:08Z" duration="0.000254" asserts="0">
+              <properties />
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1126" name="TimerServiceTests" fullname="PetParty.Tests.TimerServiceTests" classname="PetParty.Tests.TimerServiceTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-10 07:56:08Z" end-time="2026-12-10 07:56:08Z" duration="0.003835" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1130" name="CallbackException_DoesNotBreakTick" fullname="PetParty.Tests.TimerServiceTests.CallbackException_DoesNotBreakTick" methodname="CallbackException_DoesNotBreakTick" classname="PetParty.Tests.TimerServiceTests" runstate="Runnable" seed="510897085" result="Passed" start-time="2026-12-10 07:56:08Z" end-time="2026-12-10 07:56:08Z" duration="0.002321" asserts="0">
+              <properties />
+              <output><![CDATA[[Timer] 定时器 1 回调异常，已移除：
+System.Exception: boom
+  at PetParty.Tests.TimerServiceTests+<>c.<CallbackException_DoesNotBreakTick>b__3_0 () [0x00000] in D:\PetParty\_acceptance_20261210-1555\Assets\Tests\EditMode\TimerAndCsvTests.cs:69 
+  at PetParty.Timing.TimerService.Tick (System.Single dt, System.Single unscaledDt) [0x000cf] in D:\PetParty\_acceptance_20261210-1555\Assets\Scripts\Timing\TimerService.cs:91 
+]]></output>
+            </test-case>
+            <test-case id="1129" name="Cancel_StopsFutureFiring" fullname="PetParty.Tests.TimerServiceTests.Cancel_StopsFutureFiring" methodname="Cancel_StopsFutureFiring" classname="PetParty.Tests.TimerServiceTests" runstate="Runnable" seed="1722892629" result="Passed" start-time="2026-12-10 07:56:08Z" end-time="2026-12-10 07:56:08Z" duration="0.000261" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1127" name="OneShot_FiresAfterDelay" fullname="PetParty.Tests.TimerServiceTests.OneShot_FiresAfterDelay" methodname="OneShot_FiresAfterDelay" classname="PetParty.Tests.TimerServiceTests" runstate="Runnable" seed="586641922" result="Passed" start-time="2026-12-10 07:56:08Z" end-time="2026-12-10 07:56:08Z" duration="0.000282" asserts="0">
+              <properties />
+            </test-case>
+            <test-case id="1128" name="Repeat_FiresEveryInterval" fullname="PetParty.Tests.TimerServiceTests.Repeat_FiresEveryInterval" methodname="Repeat_FiresEveryInterval" classname="PetParty.Tests.TimerServiceTests" runstate="Runnable" seed="777809561" result="Passed" start-time="2026-12-10 07:56:08Z" end-time="2026-12-10 07:56:08Z" duration="0.000209" asserts="0">
+              <properties />
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

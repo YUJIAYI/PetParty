@@ -73,6 +73,10 @@ namespace PetParty.EditorTools
             string registry = ConfigCodeGenerator.GenerateRegistry(report.Tables);
             if (WriteTextIfChanged(TablePaths.GeneratedRegistryPath, registry)) codeChanged++;
 
+            // 全部表的静态入口：业务直接 ConfigData.GetXxx(id)，不用自己 Load<T> + 建字典。
+            string dataHub = ConfigCodeGenerator.GenerateDataHub(report.Tables);
+            if (WriteTextIfChanged(TablePaths.GeneratedDataPath, dataHub)) codeChanged++;
+
             AssetDatabase.Refresh();
             Debug.Log($"[Config] Rebuild All 完成：{report.Tables.Count} 张表，{totalRows} 行，代码变更 {codeChanged}，二进制变更 {binaryChanged}。"
                       + (codeChanged > 0 ? " 等 Unity 编译完成后再生效。" : string.Empty));
@@ -102,6 +106,11 @@ namespace PetParty.EditorTools
                 string registryPath = TablePaths.ToAbsolute(TablePaths.GeneratedRegistryPath);
                 if (!File.Exists(registryPath) || File.ReadAllText(registryPath) != expectedRegistry)
                     errors.Add("生成注册表过期：请先执行 PetParty/Config/Rebuild All 并等待编译");
+
+                string expectedData = ConfigCodeGenerator.GenerateDataHub(report.Tables);
+                string dataPath = TablePaths.ToAbsolute(TablePaths.GeneratedDataPath);
+                if (!File.Exists(dataPath) || File.ReadAllText(dataPath) != expectedData)
+                    errors.Add("生成静态入口 ConfigData.cs 过期：请先执行 PetParty/Config/Rebuild All 并等待编译");
             }
 
             if (errors.Count > 0)
@@ -204,7 +213,41 @@ namespace PetParty.EditorTools
                 report.Tables.Add(parsed);
             }
 
+            ValidateDataHubNames(report);
             return report;
+        }
+
+        /// <summary>
+        /// 静态入口的命名是「表名 Pascal + s / Get + 表名 Pascal」，两张表可能撞名。
+        /// 撞名时生成器会自动加下划线兜底，但对业务是隐形的，所以导表期直接报错让策划改表名。
+        /// </summary>
+        static void ValidateDataHubNames(ScanReport report)
+        {
+            var reserved = new HashSet<string>(StringComparer.Ordinal)
+            {
+                "ConfigData", "TableNames", "IsReady", "Clear", "Init", "PreloadAsync",
+            };
+            var dictNames = new Dictionary<string, string>(StringComparer.Ordinal);
+            var getterNames = new Dictionary<string, string>(StringComparer.Ordinal);
+
+            for (int i = 0; i < report.Tables.Count; i++)
+            {
+                var table = report.Tables[i];
+                string dict = ConfigCodeGenerator.DataHubDictionaryName(table.Table);
+                string getter = ConfigCodeGenerator.DataHubGetterName(table.Table);
+
+                if (reserved.Contains(dict))
+                    report.Errors.Add($"表 \"{table.Table}\" 生成的访问器名 {dict} 与 ConfigData 内置成员重名，请改表名");
+                else if (dictNames.TryGetValue(dict, out string other))
+                    report.Errors.Add($"表 \"{table.Table}\" 与 \"{other}\" 生成的访问器重名（{dict}），请改表名");
+                else
+                    dictNames.Add(dict, table.Table);
+
+                if (getterNames.TryGetValue(getter, out string otherGetter))
+                    report.Errors.Add($"表 \"{table.Table}\" 与 \"{otherGetter}\" 生成的方法重名（{getter}），请改表名");
+                else
+                    getterNames.Add(getter, table.Table);
+            }
         }
 
         static bool WriteTextIfChanged(string assetPath, string content)
