@@ -132,5 +132,12 @@ namespace PetParty.Placement
             Changed?.Invoke(new RoomChange(RoomChangeKind.PoseChanged, instanceId, updated));
             return true;
         }
+        
+        public void Clear()
+        {
+            if (_records.Count == 0) return;
+            var ids = new List<int>(_records.Keys);   // 先拷贝 key，不能边遍历边删
+            foreach (int id in ids) Remove(id);       // Remove 发 Removed，Validator 才会清网格
+        }
     }
 }

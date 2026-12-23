@@ -1,7 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using PetParty.Commands;
 using PetParty.Core;
+using PetParty.Save;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
@@ -30,6 +32,10 @@ namespace PetParty.Placement
         private PlacementValidator _validator;
         
         private PlacementStateMachine _state;   //状态机状态
+        
+        private CommandStack _commands;           // 命令 new CommandStack()
+        private RoomLoadService _roomLoad;      
+        
 
         private void Awake()
         {
@@ -37,7 +43,7 @@ namespace PetParty.Placement
             {
                 throw new ArgumentNullException("PlacementPreviewer _camera is null");
             }
-                _roomFrame = new RoomFrame(_furnitureRoot.parent, _groundY, _cellSize, _roomSizeXZ);
+            _roomFrame = new RoomFrame(_furnitureRoot.parent, _groundY, _cellSize, _roomSizeXZ);
             _groundPicker = new GroundPicker(_camera, _roomFrame, _roomFrame.WorldFromLocal(Vector2.zero).y);
             _ghostView = new GhostView(_furnitureRoot, null, _ghostMaterial, _ghostLayer, _groundY);
             _state = new PlacementStateMachine();
@@ -53,6 +59,7 @@ namespace PetParty.Placement
 
             HandleGlobalKeys();                  // Tab 切 Def（Dragging 时忽略）、Q/E 旋转、滚轮档位
             HandleActionKeys();                  // B 开始摆放、Esc/右键取消、选中时取消
+            HandleHistoryKeys();
 
             bool active = _state.State == PlacementState.Placing || _state.State == PlacementState.Dragging;
             if (!active)
@@ -91,8 +98,8 @@ namespace PetParty.Placement
                     if (valid)
                     {
                         int id = _roomModel.AllocateId();
-                        _roomModel.Add(new FurnitureRecord(id, _currentDef.Id, 0, pose));
-                        SpawnPlaceholderView(id, _currentDef, pose);   // 现有 Commit 里的占位视图
+                        var record = new FurnitureRecord(id, _currentDef.Id, 0, pose);
+                        _commands.Execute(new PlaceCommand(_roomModel, record));   // Do → Changed → Validator网格 + ViewSync 都会同步
                         _state.TryPointerUp(true, id);
                         _ghostView.Hide();
                     }
@@ -149,6 +156,39 @@ namespace PetParty.Placement
             }
         }
 
+        private void HandleHistoryKeys()
+        {
+            if (_state.State != PlacementState.Dragging)   // 手势进行中不让历史操作打断它
+            {
+                bool ctrl = Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.RightControl);
+                if (ctrl && Input.GetKeyDown(KeyCode.Z)) TryUndo();
+                if (ctrl && Input.GetKeyDown(KeyCode.Y)) TryRedo();
+            }
+            if (_state.State == PlacementState.Selected && Input.GetKeyDown(KeyCode.Delete))
+            {
+                int id = _state.SelectedInstanceId;
+                if (_roomModel.Contains(id))
+                {
+                    _commands.Execute(new RemoveCommand(_roomModel, id));  // 入栈，可 Ctrl+Z 撤销
+                    _state.TryDeselect();
+                }
+            }
+            
+        }
+        void TryUndo()
+        {
+            if (!_commands.Undo()) return;
+            // 撤销可能删掉了当前 Selected 的那件：
+            if (_state.State == PlacementState.Selected && !_roomModel.Contains(_state.SelectedInstanceId))
+                _state.TryDeselect();
+        }
+
+        void TryRedo()
+        {
+            if (!_commands.Redo()) return;
+        }
+        
+
         private void LogErrorIfChanged(PlacementError error)
         {
             if (error != _lastValid)
@@ -158,24 +198,13 @@ namespace PetParty.Placement
             }
         }
 
-        private void SpawnPlaceholderView(int id, FurnitureDef currentDef, Pose2 pose)
-        {
-            // 再建占位视图
-            var go = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            go.name = "Furniture_" + id;
-            Object.Destroy(go.GetComponent<Collider>());                   // D2 不需要物理
-            go.transform.SetParent(_furnitureRoot, false);
-            go.transform.localPosition = new Vector3(pose.X, _groundY + 0.5f, pose.Z);
-            go.transform.localRotation = PlacementMath.RotationY(pose.RotY);
-            float f = PlacementMath.ScaleFactor(pose.ScaleIndex, currentDef.ScaleMin, currentDef.ScaleMax);
-            go.transform.localScale = new Vector3(currentDef.SizeX * f, 1f, currentDef.SizeZ * f);
-        }
-
         public void Setup(IFurnitureDefSource defs, RoomModel room)
         {
             _defs = defs;
             _roomModel = room;
             _validator = new PlacementValidator(_roomFrame, room); 
+            _commands = new CommandStack();
+            _roomLoad = new RoomLoadService(_roomModel, _furnitureRoot, _groundY);
 
             if (_currentDef != null) 
             {
@@ -200,20 +229,14 @@ namespace PetParty.Placement
             // 先取出列表（Setup 里缓存一份 List<FurnitureDef> 更好）
             int idx = _allDefs.IndexOf(_currentDef);
             _currentDef = _allDefs[(idx + 1) % _allDefs.Count];
-            //_ghostView.Show(_currentDef);   // 关键：让 GhostView 知道新的 def
+            _ghostView.Show(_currentDef);   // 关键：让 GhostView 知道新的 def
         }
 
         private void OnDestroy()
         {
-            if (_ghostView != null) 
-            {
-                _ghostView.Dispose();
-            }
-
-            if (_validator != null)
-            {
-                _validator.Dispose();
-            }
+            _ghostView?.Dispose();
+            _validator?.Dispose();
+            _roomLoad?.Dispose();
         }
             
     }
